@@ -143,10 +143,12 @@
       @media (prefers-reduced-motion: reduce) { .rolling { animation: none; } }
 
       /* ---------- App layout ---------- */
-      #app { max-width: 640px; margin: 0 auto; padding: 20px 18px 40px; }
+      #app { max-width: 640px; margin: 0 auto; padding: 32px 18px 88px; }
       .view { display: none; }
       .view.active { display: block; }
       h1 { font-size: 1.65rem; margin: 6px 0 4px; letter-spacing: -.01em; }
+      #view-themes h1 { text-align: center; }
+      #view-themes .lede { text-align: center; }
       .lede { color: var(--ink-soft); margin: 0 0 20px; font-size: 1rem; line-height: 1.45; }
       .family { margin: 22px 0 10px; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
       .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
@@ -181,10 +183,10 @@
 
       .picker { margin-top: 20px; }
       .picker .label { font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
-      .die-btns { display: flex; flex-wrap: wrap; gap: 9px; }
+      .die-btns { display: flex; flex-wrap: wrap; gap: 10px; }
       .die-btn {
         border: 2px solid var(--line); background: var(--surface); border-radius: 999px;
-        padding: 10px 18px; font-weight: 700; font-size: 1rem; min-height: 2.9rem; min-width: 3.4rem;
+        padding: 14px 24px; font-weight: 700; font-size: 1.1rem; min-height: 3.5rem; min-width: 4.2rem;
       }
       .die-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
@@ -200,14 +202,16 @@
       .ghost-btn[aria-pressed="false"] .snd-waves { display: none; }
       .ghost-btn .snd-slash { display: none; }
       .ghost-btn[aria-pressed="false"] .snd-slash { display: block; }
-      .sound-note { margin-top: 12px; color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
-      .sound-note b { color: var(--ink); }
-      .sound-note span { display: block; margin-top: 1px; }
-
       .history { margin-top: 24px; }
       .history .label { font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
       .history ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-      .history li { background: var(--surface-2); border-radius: 10px; padding: 7px 12px; font-weight: 600; font-size: .95rem; }
+      .history li { background: var(--surface-2); border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: .95rem; }
+      .history { padding-bottom: 10px; }
+      .shake-hint { text-align: center; color: var(--ink-soft); font-size: .95rem; margin: 12px 0 0; }
+
+      /* Setup screen (dice type + sound, between finish and roll) */
+      .setup-nav { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; align-items: stretch; }
+      .setup-nav .ghost-btn { justify-content: center; flex: 1 1 auto; }
       .history li:first-child { background: var(--ink); color: var(--bg); }
       .history .empty { color: var(--ink-soft); font-weight: 400; }
 
@@ -227,35 +231,49 @@
       }
       .charm-page { display: none; position: absolute; inset: 0; }
       .charm-page.active { display: block; }
-      .charm-title { position: absolute; top: 76px; left: 0; right: 0; text-align: center; font-size: 21px; font-weight: 700; color: #c8cdd9; }
-      .charm-swatch-grid { position: absolute; top: 118px; left: 48px; width: 384px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .charm-swatch { height: 118px; border: none; border-radius: 20px; background: #1b1e24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #f2f3f5; font-size: 15px; font-weight: 600; padding: 8px 4px; }
-      .charm-swatch .mini { width: 52px; height: 52px; border-radius: 24%; }
-      .charm-more { position: absolute; top: 384px; left: 48px; width: 184px; height: 56px; border-radius: 999px; border: 2px solid #333947; background: transparent; color: #f2f3f5; font-size: 16px; font-weight: 700; }
-      .charm-sound-top { position: absolute; top: 384px; left: 248px; width: 184px; height: 56px; border-radius: 999px; border: 2px solid #333947; background: #1b1e24; color: #f2f3f5; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
-      .charm-sound-top[aria-pressed="false"] { opacity: .6; }
-      .charm-sound-top svg, .charm-sound-btn svg { width: 22px; height: 22px; flex: none; }
-      .charm-sound-top[aria-pressed="false"] .snd-waves, .charm-sound-btn[aria-pressed="false"] .snd-waves { display: none; }
-      .charm-sound-top .snd-slash, .charm-sound-btn .snd-slash { display: none; }
-      .charm-sound-top[aria-pressed="false"] .snd-slash, .charm-sound-btn[aria-pressed="false"] .snd-slash { display: block; }
-      .charm-dots { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 15px; letter-spacing: 8px; color: #59627400; }
+      .charm-step { position: absolute; top: 88px; left: 48px; right: 48px; width: auto; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7c8499; }
+      .charm-title { position: absolute; top: 112px; left: 48px; right: 48px; width: auto; margin: 0 auto; text-align: center; font-size: 25px; font-weight: 800; color: #f2f3f5; }
+      .charm-swatch-grid { position: absolute; top: 172px; left: 72px; width: 336px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .charm-swatch { height: 94px; border: none; border-radius: 20px; background: #1b1e24; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; color: #f2f3f5; font-size: 15px; font-weight: 600; padding: 8px 4px; }
+      .charm-swatch .mini { width: 48px; height: 48px; border-radius: 24%; }
+      .charm-more { position: absolute; top: 380px; left: 72px; width: 336px; height: 48px; border-radius: 999px; border: 2px solid #333947; background: transparent; color: #f2f3f5; font-size: 16px; font-weight: 700; }
+      .charm-dots { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 15px; letter-spacing: 8px; color: #59627400; }
       .charm-dots span { color: #454c5e; }
       .charm-dots span.on { color: #f2f3f5; }
 
-      .charm-selector { position: absolute; top: 74px; left: 48px; width: 384px; display: flex; align-items: center; justify-content: space-between; }
-      .charm-arrow { width: 96px; height: 96px; border-radius: 50%; border: none; background: #23262e; color: #fff; font-size: 44px; line-height: 1; }
-      .charm-die-name { font-size: 30px; font-weight: 800; min-width: 150px; text-align: center; }
-      .charm-die-name small { display: block; font-size: 14px; font-weight: 600; color: #9aa1b1; margin-top: 2px; }
-      .charm-stage { position: absolute; top: 182px; left: 48px; width: 384px; height: 168px; display: flex; align-items: center; justify-content: center; gap: 20px; }
-      .charm-stage .die.big { width: 138px; height: 138px; }
-      .charm-stage .die.big .num { font-size: 3.9rem; }
-      .charm-stage .die.big .num.small-num { font-size: 2.8rem; }
-      .charm-total { position: absolute; top: 352px; left: 48px; width: 384px; text-align: center; font-size: 20px; color: #c8cdd9; min-height: 26px; }
+      /* Charm setup page: dice type + sound */
+      .charm-setup-selector { position: absolute; top: 148px; left: 56px; width: 368px; height: 116px; display: flex; align-items: center; justify-content: space-between; }
+      .charm-setup-stage { width: 176px; height: 120px; display: flex; align-items: center; justify-content: center; }
+      .charm-setup-stage .die.big { width: 112px; height: 112px; }
+      .charm-setup-stage { gap: 10px; }
+      .charm-setup-stage.pair .die.big { width: 82px; height: 82px; }
+      .charm-setup-stage.pair .die.big .num { font-size: 2.3rem; }
+      .charm-setup-stage .die.big .num { font-size: 3.1rem; }
+      .charm-setup-stage .die.big .num.small-num { font-size: 2.3rem; }
+      .charm-setup-name { position: absolute; top: 272px; left: 60px; width: 360px; text-align: center; font-size: 28px; font-weight: 800; color: #fff; }
+      .charm-setup-sound { position: absolute; top: 382px; left: 240px; width: 168px; height: 48px; border: 2px solid #333947; border-radius: 999px; background: #1b1e24; color: #f2f3f5; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .charm-setup-sound svg { width: 20px; height: 20px; flex: none; }
+      .charm-setup-sound[aria-pressed="false"] { opacity: .6; }
+      .charm-setup-sound[aria-pressed="false"] .snd-waves { display: none; }
+      .charm-setup-sound .snd-slash { display: none; }
+      .charm-setup-sound[aria-pressed="false"] .snd-slash { display: block; }
+      .charm-setup-back { position: absolute; top: 382px; left: 72px; width: 156px; height: 48px; border-radius: 999px; border: 2px solid #333947; background: transparent; color: #f2f3f5; font-size: 15px; font-weight: 700; }
+      .charm-setup-go { position: absolute; top: 318px; left: 64px; width: 352px; height: 54px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 19px; font-weight: 800; }
+
+      .charm-arrow { width: 96px; height: 96px; border-radius: 50%; border: none; background: #23262e; color: #fff; font-size: 44px; line-height: 1; flex: none; }
+      .charm-roll-label { position: absolute; top: 94px; left: 84px; width: 312px; text-align: center; font-size: 19px; font-weight: 700; color: #c8cdd9; }
+      .charm-stage { position: absolute; top: 122px; left: 48px; width: 384px; height: 196px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+      .charm-stage .die.big { width: 150px; height: 150px; }
+      .charm-stage .die.big .num { font-size: 4.2rem; }
+      .charm-stage .die.big .num.small-num { font-size: 3rem; }
+      .charm-total { position: absolute; top: 320px; left: 48px; width: 384px; text-align: center; font-size: 20px; color: #c8cdd9; min-height: 26px; }
       .charm-total b { color: #fff; font-size: 24px; }
-      .charm-roll { position: absolute; top: 384px; left: 48px; width: 264px; height: 84px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 26px; font-weight: 800; letter-spacing: .05em; }
-      .charm-sound-btn { position: absolute; top: 384px; left: 328px; width: 104px; height: 84px; border: 2px solid #333947; border-radius: 999px; background: #23262e; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 700; }
-      .charm-sound-btn[aria-pressed="false"] { opacity: .62; }
-      .charm-hint { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 13px; color: #596274; }
+      .charm-roll { position: absolute; top: 352px; left: 64px; width: 238px; height: 76px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 26px; font-weight: 800; letter-spacing: .05em; }
+      .charm-setup-open { position: absolute; top: 352px; left: 314px; width: 102px; height: 76px; border: 2px solid #333947; border-radius: 999px; background: #23262e; color: #fff; font-size: 16px; font-weight: 700; }
+      .charm-hint { position: absolute; bottom: 10px; left: 90px; width: 300px; text-align: center; font-size: 12px; color: #596274; }
+      .charm-sensor-start { position: absolute; top: 48px; left: 48px; width: 384px; height: 96px; z-index: 6; border: none; border-radius: 20px; background: #f2f3f5; color: #0b0d12; font-size: 19px; font-weight: 800; line-height: 1.25; display: none; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
+      .charm-sensor-start.visible { display: flex; }
+      .charm-sensor-start small { display: block; font-size: 14px; font-weight: 600; color: #4c5261; margin-top: 4px; }
     </style>
   </head>
   <body>
@@ -264,8 +282,27 @@
       <!-- Theme picker (startup) -->
       <section class="view active" id="view-themes">
         <h1>Pick your dice</h1>
-        <p class="lede">Choose a finish to start — you can change it any time. Then roll two classic dice or the full D&amp;D polyhedral set. Every die has its own sound: pick a die on the next screen to hear it.</p>
+        <p class="lede">Choose a finish to start — you can change it any time.</p>
         <div id="theme-groups"></div>
+      </section>
+
+      <!-- Setup: dice type + sound -->
+      <section class="view" id="view-setup">
+        <h1>Choose your dice</h1>
+
+        <div class="picker" style="margin-top: 4px;">
+          <div class="die-btns" id="die-btns"></div>
+        </div>
+
+        <button class="roll-btn" id="setup-go-btn" type="button">Start rolling ›</button>
+
+        <div class="setup-nav">
+          <button class="ghost-btn" id="setup-back-btn" type="button">‹ Change finish</button>
+          <button class="ghost-btn" id="sound-btn" type="button" aria-pressed="true" aria-label="Toggle sound effects">
+            <svg class="snd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"></path><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"></path><line class="snd-slash" x1="16" y1="9" x2="22" y2="15"></line><line class="snd-slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
+            <span id="sound-btn-label">Sound on</span>
+          </button>
+        </div>
       </section>
 
       <!-- Roller -->
@@ -275,19 +312,12 @@
           <div class="total-line" id="total-line">Tap roll to throw the dice</div>
         </div>
         <button class="roll-btn" id="roll-btn" type="button">ROLL</button>
-
-        <div class="picker">
-          <div class="label">Dice — tap one to hear its sound</div>
-          <div class="die-btns" id="die-btns"></div>
-          <p class="sound-note" id="sound-note" aria-live="polite"><b id="sound-name">Sound: Two dice on the table</b><span id="sound-desc">Two dice thrown together — hard table hits, die-on-die clatter, then a rolling settle.</span></p>
-        </div>
+        <p class="shake-hint" id="shake-hint">You can also shake your phone to roll.</p>
 
         <div class="bar">
           <button class="ghost-btn" id="theme-btn" type="button"><span class="dot" id="theme-dot"></span><span id="theme-name">Theme</span>&nbsp;· Change</button>
-          <button class="ghost-btn" id="sound-btn" type="button" aria-pressed="true" aria-label="Toggle sound effects">
-            <svg class="snd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"></path><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"></path><line class="snd-slash" x1="16" y1="9" x2="22" y2="15"></line><line class="snd-slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
-            <span id="sound-btn-label">Sound on</span>
-          </button>
+          <button class="ghost-btn" id="setup-btn" type="button">Dice &amp; sound · Change</button>
+          <button class="ghost-btn" id="shake-btn" type="button" aria-pressed="true" aria-label="Toggle shake to roll"><span id="shake-btn-label">Shake on</span></button>
         </div>
 
         <div class="history">
@@ -302,30 +332,38 @@
       <div id="charm-frame">
         <!-- Theme pages -->
         <div class="charm-page active" id="charm-themes">
+          <div class="charm-step">Step 1 of 3 · Finish</div>
           <div class="charm-title">Pick your dice</div>
           <div class="charm-swatch-grid" id="charm-swatch-grid"></div>
           <button class="charm-more" id="charm-more" type="button">More finishes ›</button>
-          <button class="charm-sound-top" id="charm-sound-top" type="button" aria-pressed="true" aria-label="Toggle sound effects">
+          <div class="charm-dots" id="charm-dots"><span class="on">●</span><span>●</span></div>
+        </div>
+        <!-- Setup: dice type + sound -->
+        <div class="charm-page" id="charm-setup">
+          <div class="charm-step" id="charm-setup-step">Step 2 of 3 · Dice &amp; sound</div>
+          <div class="charm-title">Choose your dice</div>
+          <div class="charm-setup-selector">
+            <button class="charm-arrow" id="charm-prev" type="button" aria-label="Previous die">‹</button>
+            <div class="charm-setup-stage" id="charm-setup-stage"></div>
+            <button class="charm-arrow" id="charm-next" type="button" aria-label="Next die">›</button>
+          </div>
+          <div class="charm-setup-name"><span id="charm-die-name">2 × d6</span></div>
+          <button class="charm-setup-go" id="charm-setup-go" type="button">Start rolling ›</button>
+          <button class="charm-setup-back" id="charm-setup-back" type="button">‹ Finish</button>
+          <button class="charm-setup-sound" id="charm-setup-sound" type="button" aria-pressed="true" aria-label="Toggle sound effects">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"></path><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"></path><line class="snd-slash" x1="16" y1="9" x2="22" y2="15"></line><line class="snd-slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
             <span class="charm-sound-label">Sound on</span>
           </button>
-          <div class="charm-dots" id="charm-dots"><span class="on">●</span><span>●</span></div>
         </div>
         <!-- Roller -->
         <div class="charm-page" id="charm-roll">
-          <div class="charm-selector">
-            <button class="charm-arrow" id="charm-prev" type="button" aria-label="Previous die">‹</button>
-            <div class="charm-die-name"><span id="charm-die-name">2 × d6</span><small id="charm-die-sub">classic pair</small></div>
-            <button class="charm-arrow" id="charm-next" type="button" aria-label="Next die">›</button>
-          </div>
+          <div class="charm-roll-label" id="charm-roll-label">2 × d6 · Ruby</div>
           <div class="charm-stage" id="charm-stage"></div>
           <div class="charm-total" id="charm-total">Tap roll</div>
           <button class="charm-roll" id="charm-roll-btn" type="button">ROLL</button>
-          <button class="charm-sound-btn" id="charm-sound-btn" type="button" aria-pressed="true" aria-label="Toggle sound effects">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"></path><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"></path><line class="snd-slash" x1="16" y1="9" x2="22" y2="15"></line><line class="snd-slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
-            <span class="charm-sound-label">Sound</span>
-          </button>
-          <div class="charm-hint">double-tap dice to change finish · ‹ › changes the sound too</div>
+          <button class="charm-setup-open" id="charm-roll-setup" type="button">Setup</button>
+          <button class="charm-sensor-start" id="charm-sensor-start" type="button"><span>Tap to turn on shake-to-roll<small>Starts the motion sensors</small></span></button>
+          <div class="charm-hint">shake to roll · double-tap dice for setup</div>
         </div>
       </div>
     </section>
@@ -375,7 +413,7 @@
           "d100": { base: 1250, weight: 0.8,  rollDur: 0.88 }
         };
 
-        var state = { theme: "ruby", mode: "2d6", rolling: false, history: [], soundOn: true };
+        var state = { theme: "ruby", mode: "2d6", rolling: false, history: [], soundOn: true, shakeOn: true };
 
         function randInt(max) {
           var buf = new Uint32Array(1);
@@ -385,6 +423,121 @@
           return (v % max) + 1;
         }
         function buzz() { if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} } }
+
+        /* ---------------- Shake to roll ----------------
+           Motion comes from the Generic Sensor API (Accelerometer +
+           Gyroscope) where it exists — that's what the Muse Charm
+           provides — with DeviceMotionEvent as the phone fallback.
+           Sensors deliver nothing until the first touch, so they are
+           (re)started from tap/click handlers, and a stale check shows
+           the tap-to-start control on the Charm when readings stop.
+           A shake = the acceleration magnitude swinging well away from
+           gravity (or a fast gyroscope spin) at least twice within
+           ~0.9s. Two peaks keeps a single jolt — a tap, setting the
+           device down — from rolling. */
+        var shake = { acc: null, gyro: null, motionListening: false, lastReading: 0, peaks: [], lastPeakAt: 0, lastTriggerAt: 0 };
+        function isRollScreenVisible() {
+          if (document.documentElement.dataset.hatchTarget === "charm") {
+            var cp = document.getElementById("charm-roll");
+            return !!(cp && cp.classList.contains("active"));
+          }
+          var av = document.getElementById("view-roll");
+          return !!(av && av.classList.contains("active"));
+        }
+        function registerShakePeak(now) {
+          if (now - shake.lastPeakAt < 130) return;
+          shake.lastPeakAt = now;
+          shake.peaks.push(now);
+          shake.peaks = shake.peaks.filter(function (t) { return now - t < 900; });
+          if (shake.peaks.length < 2) return;
+          shake.peaks = [];
+          if (!state.shakeOn || state.rolling) return;
+          if (now - shake.lastTriggerAt < 1500) return;
+          if (!isRollScreenVisible()) return;
+          shake.lastTriggerAt = now;
+          var btn = document.getElementById(document.documentElement.dataset.hatchTarget === "charm" ? "charm-roll-btn" : "roll-btn");
+          if (btn) btn.click();
+        }
+        function feedAccel(x, y, z) {
+          if (x == null || y == null || z == null) return;
+          shake.lastReading = Date.now();
+          var mag = Math.sqrt(x * x + y * y + z * z);
+          if (Math.abs(mag - 9.81) > 11) registerShakePeak(shake.lastReading);
+        }
+        function feedGyro(x, y, z) {
+          if (x == null || y == null || z == null) return;
+          shake.lastReading = Date.now();
+          var spin = Math.sqrt(x * x + y * y + z * z);
+          if (spin > 5) registerShakePeak(shake.lastReading);
+        }
+        function onDeviceMotion(e) {
+          var a = e.accelerationIncludingGravity || e.acceleration;
+          if (a) feedAccel(a.x, a.y, a.z);
+        }
+        function startSensors() {
+          /* Generic Sensor API (Charm, Chrome) */
+          if (typeof Accelerometer !== "undefined") {
+            if (!shake.acc) {
+              try {
+                shake.acc = new Accelerometer({ frequency: 60 });
+                shake.acc.addEventListener("reading", function () { feedAccel(shake.acc.x, shake.acc.y, shake.acc.z); });
+                shake.acc.addEventListener("error", function () { shake.acc = null; });
+              } catch (e) { shake.acc = null; }
+            }
+            if (shake.acc) { try { shake.acc.start(); } catch (e) {} }
+          }
+          if (typeof Gyroscope !== "undefined") {
+            if (!shake.gyro) {
+              try {
+                shake.gyro = new Gyroscope({ frequency: 60 });
+                shake.gyro.addEventListener("reading", function () { feedGyro(shake.gyro.x, shake.gyro.y, shake.gyro.z); });
+                shake.gyro.addEventListener("error", function () { shake.gyro = null; });
+              } catch (e) { shake.gyro = null; }
+            }
+            if (shake.gyro) { try { shake.gyro.start(); } catch (e) {} }
+          }
+          /* DeviceMotion fallback (phones without the sensor API) */
+          if (!shake.acc && !shake.motionListening && typeof window.DeviceMotionEvent !== "undefined") {
+            if (typeof DeviceMotionEvent.requestPermission === "function") {
+              DeviceMotionEvent.requestPermission().then(function (res) {
+                if (res === "granted") { window.addEventListener("devicemotion", onDeviceMotion); shake.motionListening = true; }
+              }).catch(function () {});
+            } else {
+              window.addEventListener("devicemotion", onDeviceMotion);
+              shake.motionListening = true;
+            }
+          }
+          /* A tap that starts the sensors also unlocks audio. */
+          ensureAudio();
+        }
+        function updateShakeUI() {
+          var on = state.shakeOn;
+          var btn = document.getElementById("shake-btn");
+          if (btn) {
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            document.getElementById("shake-btn-label").textContent = on ? "Shake on" : "Shake off";
+          }
+          var hint = document.getElementById("shake-hint");
+          if (hint) hint.textContent = on ? "You can also shake your phone to roll." : "Shake to roll is off.";
+        }
+        function toggleShake() {
+          state.shakeOn = !state.shakeOn;
+          if (state.shakeOn) startSensors();
+          updateShakeUI();
+          buzz();
+        }
+        /* While no reading has arrived for 2s the sensors are asleep:
+           on the Charm, show the big tap-to-start control at the top of
+           the safe box; in the app, adjust the hint. */
+        function checkSensorStale() {
+          var stale = Date.now() - shake.lastReading > 2000;
+          var prompt = document.getElementById("charm-sensor-start");
+          if (prompt) prompt.classList.toggle("visible", stale && state.shakeOn);
+          var hint = document.getElementById("shake-hint");
+          if (hint && state.shakeOn && document.documentElement.dataset.hatchTarget !== "charm") {
+            hint.textContent = stale ? "Tap the screen once to wake the motion sensor, then shake to roll." : "You can also shake your phone to roll.";
+          }
+        }
 
         /* ---------------- Sound (Web Audio, no files) ----------------
            One master gain, created inside a tap/click so browsers and the
@@ -602,14 +755,9 @@
             document.getElementById("sound-btn-label").textContent = on ? "Sound on" : "Sound off";
           }
           var labels = document.querySelectorAll(".charm-sound-label");
-          for (var i = 0; i < labels.length; i++) labels[i].textContent = on ? "Sound on" : "Muted";
-          /* The roll-page button is icon-led; keep its short label in sync */
-          var rollBtns = [document.getElementById("charm-sound-btn"), document.getElementById("charm-sound-top")];
-          for (var j = 0; j < rollBtns.length; j++) {
-            if (rollBtns[j]) rollBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
-          }
-          var rollLabel = document.querySelector("#charm-sound-btn .charm-sound-label");
-          if (rollLabel) rollLabel.textContent = on ? "Sound" : "Muted";
+          for (var i = 0; i < labels.length; i++) labels[i].textContent = on ? "Sound on" : "Sound off";
+          var setupSound = document.getElementById("charm-setup-sound");
+          if (setupSound) setupSound.setAttribute("aria-pressed", on ? "true" : "false");
         }
         function toggleSound() {
           state.soundOn = !state.soundOn;
@@ -728,19 +876,41 @@
           dieBtns.appendChild(b);
         });
 
+        /* Reset the page scroll to the very top. Called before and after a
+           screen switch, and once more on the next frame, so the browser
+           can't leave (or restore) the old scroll position — e.g. when the
+           tapped finish button sits far down the theme list, or when focus
+           on that now-hidden button makes the browser scroll it back into
+           view after the switch. */
+        function resetScrollToTop() {
+          if (document.activeElement && document.activeElement.blur) {
+            try { document.activeElement.blur(); } catch (e) {}
+          }
+          window.scrollTo(0, 0);
+          if (document.documentElement) document.documentElement.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+          if (window.requestAnimationFrame) {
+            window.requestAnimationFrame(function () {
+              window.scrollTo(0, 0);
+              if (document.documentElement) document.documentElement.scrollTop = 0;
+              if (document.body) document.body.scrollTop = 0;
+            });
+          }
+        }
         function showView(id) {
+          resetScrollToTop();
           document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
           document.getElementById(id).classList.add("active");
+          resetScrollToTop();
         }
         function pickTheme(id) {
           state.theme = id;
           var t = themeById(id);
           document.getElementById("theme-name").textContent = t.name;
           document.getElementById("theme-dot").setAttribute("data-theme", id);
-          showView("view-roll");
+          showView("view-setup");
           renderIdle();
           updateSoundNote(modeById(state.mode));
-          playPreview(modeById(state.mode));
         }
         function setMode(id) {
           state.mode = id;
@@ -749,7 +919,6 @@
           });
           renderIdle();
           updateSoundNote(modeById(id));
-          playPreview(modeById(id));
         }
         function renderIdle() {
           var mode = modeById(state.mode);
@@ -760,7 +929,12 @@
           document.getElementById("total-line").textContent = "Tap roll to throw the " + mode.label;
         }
         document.getElementById("theme-btn").addEventListener("click", function () { showView("view-themes"); });
+        document.getElementById("setup-btn").addEventListener("click", function () { showView("view-setup"); });
+        document.getElementById("setup-back-btn").addEventListener("click", function () { showView("view-themes"); });
+        document.getElementById("setup-go-btn").addEventListener("click", function () { renderIdle(); showView("view-roll"); });
         document.getElementById("sound-btn").addEventListener("click", toggleSound);
+        document.getElementById("shake-btn").addEventListener("click", toggleShake);
+        updateShakeUI();
         updateSoundNote(modeById(state.mode));
         updateSoundUI();
         document.getElementById("roll-btn").addEventListener("click", function () {
@@ -797,6 +971,13 @@
           window.addEventListener("resize", fit); fit();
           frame.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
+          function showCharmPage(id) {
+            resetScrollToTop();
+            var pages = document.querySelectorAll(".charm-page");
+            for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+            document.getElementById(id).classList.add("active");
+            resetScrollToTop();
+          }
           var charmPage = 0, perPage = 6;
           var grid = document.getElementById("charm-swatch-grid");
           var dots = document.getElementById("charm-dots").children;
@@ -809,10 +990,8 @@
               b.innerHTML = '<span class="die mini" data-theme="' + t.id + '"></span><span>' + t.name + "</span>";
               b.addEventListener("click", function () {
                 state.theme = t.id;
-                document.getElementById("charm-themes").classList.remove("active");
-                document.getElementById("charm-roll").classList.add("active");
-                charmIdle();
-                playPreview(MODES[modeIdx]);
+                showCharmPage("charm-setup");
+                charmSetupRender();
               });
               grid.appendChild(b);
             });
@@ -826,27 +1005,38 @@
 
           var charmStage = document.getElementById("charm-stage");
           var charmTotal = document.getElementById("charm-total");
+          var charmSetupStage = document.getElementById("charm-setup-stage");
           var modeIdx = 0;
-          function charmIdle() {
+          function diceIdleHTML(mode) {
+            var html = "";
+            for (var i = 0; i < mode.count; i++) html += dieHTML(mode, mode.id === "coin" ? 1 : Math.min(6, mode.sides));
+            return html;
+          }
+          function charmSetupRender() {
             var mode = MODES[modeIdx];
             state.mode = mode.id;
             document.getElementById("charm-die-name").textContent = mode.label;
-            document.getElementById("charm-die-sub").textContent = mode.sub;
-            var html = "";
-            for (var i = 0; i < mode.count; i++) html += dieHTML(mode, mode.id === "coin" ? 1 : Math.min(6, mode.sides));
-            charmStage.innerHTML = html;
+            document.getElementById("charm-setup-step").textContent = "Step 2 of 3 · " + themeById(state.theme).name + " finish";
+            charmSetupStage.className = "charm-setup-stage" + (mode.count > 1 ? " pair" : "");
+            charmSetupStage.innerHTML = diceIdleHTML(mode);
+          }
+          function charmRollIdle() {
+            var mode = MODES[modeIdx];
+            state.mode = mode.id;
+            document.getElementById("charm-roll-label").textContent = mode.label + " · " + themeById(state.theme).name;
+            charmStage.innerHTML = diceIdleHTML(mode);
             charmTotal.textContent = "Tap roll";
           }
-          var charmSoundTop = document.getElementById("charm-sound-top");
-          if (charmSoundTop) charmSoundTop.addEventListener("click", function (e) { e.stopPropagation(); toggleSound(); });
-          var charmSoundBtn = document.getElementById("charm-sound-btn");
-          if (charmSoundBtn) charmSoundBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleSound(); });
+          var charmSetupSound = document.getElementById("charm-setup-sound");
+          if (charmSetupSound) charmSetupSound.addEventListener("click", function (e) { e.stopPropagation(); toggleSound(); });
+          document.getElementById("charm-setup-back").addEventListener("click", function () { showCharmPage("charm-themes"); });
+          document.getElementById("charm-setup-go").addEventListener("click", function () { charmRollIdle(); showCharmPage("charm-roll"); buzz(); });
+          document.getElementById("charm-roll-setup").addEventListener("click", function () { charmSetupRender(); showCharmPage("charm-setup"); });
           updateSoundUI();
           function stepMode(d) {
             modeIdx = (modeIdx + d + MODES.length) % MODES.length;
-            charmIdle();
-            playPreview(MODES[modeIdx]);
-            if (!state.soundOn) buzz();
+            charmSetupRender();
+            buzz();
           }
           document.getElementById("charm-prev").addEventListener("click", function () { stepMode(-1); });
           document.getElementById("charm-next").addEventListener("click", function () { stepMode(1); });
@@ -860,24 +1050,35 @@
               }
             });
           });
-          /* Double-tap the dice to go back to finishes */
+          /* Double-tap or long-press the dice to go back to setup */
           var lastTap = 0, pressTimer = null;
           charmStage.addEventListener("pointerdown", function () {
-            pressTimer = setTimeout(backToThemes, 650);
+            pressTimer = setTimeout(backToSetup, 650);
           });
           charmStage.addEventListener("pointerup", function () {
             clearTimeout(pressTimer);
             var now = Date.now();
-            if (now - lastTap < 350) backToThemes();
+            if (now - lastTap < 350) backToSetup();
             lastTap = now;
           });
           charmStage.addEventListener("pointerleave", function () { clearTimeout(pressTimer); });
-          function backToThemes() {
-            document.getElementById("charm-roll").classList.remove("active");
-            document.getElementById("charm-themes").classList.add("active");
+          function backToSetup() {
+            charmSetupRender();
+            showCharmPage("charm-setup");
           }
-          charmIdle();
+          var sensorStartBtn = document.getElementById("charm-sensor-start");
+          if (sensorStartBtn) sensorStartBtn.addEventListener("click", function (e) { e.stopPropagation(); startSensors(); buzz(); });
+          charmSetupRender();
+          charmRollIdle();
         }
+
+        /* Shake sensors: try to start now (readings only flow after the
+           first touch on the Charm), restart on every tap, and watch for
+           them going stale. */
+        startSensors();
+        document.addEventListener("click", function () { if (state.shakeOn) startSensors(); });
+        setInterval(checkSensorStale, 500);
+        checkSensorStale();
       })();
     </script>
   </body>

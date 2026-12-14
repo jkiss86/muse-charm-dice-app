@@ -19,10 +19,19 @@ runs fine in any modern browser — just open `index.html`.
   die drawn in its proper shape with a tumble animation
 - **Coin flip** — heads or tails, with a metallic spin-and-ding sound
 - **Recent rolls** — a short history of your latest results
+- **Shake to roll** — shake the device on the roll screen to roll (uses the
+  motion sensors; a tap-to-enable control appears on the Charm if the
+  sensors are asleep). The ROLL button always works too
 - **Sound** — synthesized with Web Audio, no audio files. Dice sound like
   they're hitting and rolling on a wooden table (bigger dice hit heavier
   and roll longer), a natural 20 chimes, and a natural 1 thuds low.
   Sound can be toggled on/off
+
+## Three simple screens
+
+1. **Pick a finish** — choose a finish to start; you can change it any time
+2. **Choose your dice** — pick a die (or the coin) and set sound on/off
+3. **Roll** — just the dice, the total, and the ROLL button (or shake)
 
 ## Pick your finish
 
