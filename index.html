@@ -79,14 +79,16 @@
         font-weight: 700; line-height: 1;
         text-shadow: 0 1px 2px rgba(0,0,0,.25);
       }
+      /* Finishes. Each ink keeps at least 4.5:1 against the part of the die
+         that sits behind the number or pips. */
       /* Solids */
-      [data-theme="ruby"]     { --die-bg: linear-gradient(145deg, #e0485c, #a31226 70%); --die-ink: #fff; --die-pip: #fff; }
+      [data-theme="ruby"]     { --die-bg: linear-gradient(145deg, #dc4055, #a31226 70%); --die-ink: #fff; --die-pip: #fff; }
       [data-theme="sapphire"] { --die-bg: linear-gradient(145deg, #4f83f0, #1d3fae 70%); --die-ink: #fff; --die-pip: #fff; }
-      [data-theme="emerald"]  { --die-bg: linear-gradient(145deg, #2cb98a, #0a6b47 70%); --die-ink: #fff; --die-pip: #fff; }
+      [data-theme="emerald"]  { --die-bg: linear-gradient(145deg, #1c9a70, #075538 70%); --die-ink: #fff; --die-pip: #fff; }
       /* Metals */
-      [data-theme="gold"]   { --die-bg: linear-gradient(135deg, #f7e08a 0%, #d9a92f 30%, #fff3b0 52%, #b9821c 78%, #f0cd62 100%); --die-ink: #4a3200; --die-pip: #4a3200; }
+      [data-theme="gold"]   { --die-bg: linear-gradient(135deg, #f7e08a 0%, #d9a92f 30%, #fff3b0 52%, #b9821c 78%, #f0cd62 100%); --die-ink: #2e1f00; --die-pip: #2e1f00; }
       [data-theme="silver"] { --die-bg: linear-gradient(135deg, #ffffff 0%, #c3c9d4 32%, #f4f6fa 54%, #8f97a6 80%, #dfe4ec 100%); --die-ink: #23272f; --die-pip: #23272f; }
-      [data-theme="copper"] { --die-bg: linear-gradient(135deg, #ffc39a 0%, #c96f3b 32%, #ffd9b8 54%, #96502a 80%, #e59a63 100%); --die-ink: #38190a; --die-pip: #38190a; }
+      [data-theme="copper"] { --die-bg: linear-gradient(135deg, #ffc39a 0%, #c96f3b 32%, #ffd9b8 54%, #a65c34 80%, #e59a63 100%); --die-ink: #220e04; --die-pip: #220e04; }
       /* Marble */
       [data-theme="carrara"] { --die-bg:
           linear-gradient(115deg, transparent 46%, rgba(120,130,150,.35) 47%, transparent 49%),
@@ -99,33 +101,40 @@
           radial-gradient(circle at 30% 25%, #3a3f4a, #14161c 60%, #05060a 100%);
         --die-ink: #f5f1e6; --die-pip: #f5f1e6; }
       [data-theme="verde"] { --die-bg:
-          linear-gradient(120deg, transparent 48%, rgba(255,255,255,.35) 49%, transparent 51%),
-          linear-gradient(215deg, transparent 66%, rgba(190,255,220,.25) 67%, transparent 69%),
-          radial-gradient(circle at 28% 22%, #2fae7d, #0d5c3e 58%, #063d28 100%);
+          linear-gradient(120deg, transparent 48%, rgba(255,255,255,.2) 49%, transparent 51%),
+          linear-gradient(215deg, transparent 66%, rgba(190,255,220,.18) 67%, transparent 69%),
+          radial-gradient(circle at 28% 22%, #1f8a60, #0b5236 58%, #063d28 100%);
         --die-ink: #fff; --die-pip: #fff; }
       /* Playful */
       [data-theme="galaxy"] { --die-bg:
           radial-gradient(circle at 78% 22%, rgba(255,255,255,.9) 0 2px, transparent 3px),
           radial-gradient(circle at 22% 68%, rgba(255,255,255,.8) 0 2px, transparent 3px),
-          radial-gradient(circle at 60% 80%, rgba(255,180,240,.55) 0 22px, transparent 46px),
+          radial-gradient(circle at 60% 80%, rgba(255,180,240,.34) 0 22px, transparent 46px),
           radial-gradient(circle at 30% 25%, #7b5cff, #2b1a6e 62%, #12082f 100%);
         --die-ink: #fff; --die-pip: #fff; }
-      [data-theme="sunset"] { --die-bg: linear-gradient(150deg, #ffd23e 0%, #ff7a45 42%, #e83e8c 78%, #7b2ff7 115%); --die-ink: #fff; --die-pip: #fff; }
+      [data-theme="sunset"] { --die-bg: linear-gradient(150deg, #ffd84d 0%, #ff8a55 42%, #f2589c 78%, #a45cf5 115%); --die-ink: #2a0633; --die-pip: #2a0633; }
       [data-theme="bubblegum"] { --die-bg:
           radial-gradient(circle at 24% 30%, rgba(255,255,255,.5) 0 14px, transparent 30px),
           radial-gradient(circle at 76% 66%, rgba(255,255,255,.4) 0 18px, transparent 36px),
-          linear-gradient(145deg, #ff9ed2, #f0569f 65%, #c22b77);
-        --die-ink: #fff; --die-pip: #fff; }
+          linear-gradient(145deg, #ffa8d7, #f56cae 65%, #dd4a92);
+        --die-ink: #3d0322; --die-pip: #3d0322; }
 
       /* Shapes */
       .shape-d6, .shape-d100 { border-radius: 22%; }
-      .shape-d4  { clip-path: polygon(50% 2%, 98% 96%, 2% 96%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
-      .shape-d8  { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
-      .shape-d10 { clip-path: polygon(50% 0%, 88% 32%, 100% 58%, 50% 100%, 0% 58%, 12% 32%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
-      .shape-d12 { clip-path: polygon(50% 0%, 98% 35%, 79% 91%, 21% 91%, 2% 35%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
-      .shape-d20 { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
-      .shape-d4 .num { transform: translateY(38%); }
-      .shape-d4 { transform-origin: 50% 64%; }
+      /* d4–d20: .die-body is cut to the outline and shaded face by face (see
+         SHAPES in the script); the shadow goes on the die around it, where
+         the cut can't clip it away. --k sizes the number to its face and
+         --dy moves it to that face's middle. */
+      .die.faceted { background: none; box-shadow: none; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35)); }
+      .die-body { position: absolute; inset: 0; background: var(--die-bg); }
+      .die-body svg { display: block; width: 100%; height: 100%; }
+      .face { display: contents; }
+      .faceted .num { position: relative; top: var(--dy, 0); }
+      .shape-d4  { --k: .86; --dy: 15%; transform-origin: 50% 64%; }
+      .shape-d8  { --k: .9;  --dy: -7%; }
+      .shape-d10 { --k: .74; --dy: 3%; }
+      .shape-d12 { --k: .76; --dy: 1%; }
+      .shape-d20 { --k: .64; --dy: 4%; }
       /* The coin is a real two-sided disc: a face each side and a few darker
          discs between them, which show as its edge when it turns side-on. */
       .die.shape-coin { border-radius: 50%; background: none; box-shadow: 0 14px 28px rgba(0,0,0,.28); transform-style: preserve-3d; }
@@ -143,9 +152,10 @@
 
       /* Rolling is animated from script (see "Motion"). The cast shadow is
          left out meanwhile, so it doesn't swing around with the die. */
-      .die.big { transition: box-shadow .2s ease-out; }
+      .die.big { transition: box-shadow .2s ease-out, filter .2s ease-out; }
       .die.big.rolling { will-change: transform; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), inset 0 -14px 24px rgba(0,0,0,.18), inset 0 12px 20px rgba(255,255,255,.18); }
-      .die.big.rolling:not(.shape-d6):not(.shape-d100) { box-shadow: none; }
+      .die.big.shape-coin.rolling { box-shadow: none; }
+      .die.big.faceted.rolling { box-shadow: none; filter: none; }
 
       /* ---------- App layout ---------- */
       #app { max-width: 640px; margin: 0 auto; padding: 32px 18px 88px; }
@@ -173,8 +183,9 @@
       }
       .dice-row { display: flex; gap: 22px; align-items: center; justify-content: center; min-height: 158px; }
       .die.big { width: 148px; height: 148px; }
-      .die.big .num { font-size: 4.2rem; }
-      .die.big .num.small-num { font-size: 3.1rem; }
+      .die.big { --num-size: 4.2rem; }
+      .die.big .num { font-size: calc(var(--num-size) * var(--k, 1)); }
+      .die.big .num.small-num { --k: .73; }
       .total-line { color: #e8ecf4; font-size: 1.15rem; min-height: 1.5em; text-align: center; }
       .total-line b { font-size: 1.5rem; }
       .total-line .sub { color: #9fb0c3; font-size: .95rem; display: block; margin-top: 2px; }
@@ -252,9 +263,7 @@
       .charm-setup-stage .die.big { width: 112px; height: 112px; }
       .charm-setup-stage { gap: 10px; }
       .charm-setup-stage.pair .die.big { width: 82px; height: 82px; }
-      .charm-setup-stage.pair .die.big .num { font-size: 2.3rem; }
-      .charm-setup-stage .die.big .num { font-size: 3.1rem; }
-      .charm-setup-stage .die.big .num.small-num { font-size: 2.3rem; }
+      .charm-setup-stage .die.big { --num-size: 3.1rem; }
       .charm-setup-name { position: absolute; top: 272px; left: 60px; width: 360px; text-align: center; font-size: 28px; font-weight: 800; color: #fff; }
       .charm-setup-sound { position: absolute; top: 382px; left: 176px; width: 124px; height: 48px; border: 2px solid #333947; border-radius: 999px; background: #1b1e24; color: #f2f3f5; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
       .charm-setup-sound svg { width: 20px; height: 20px; flex: none; }
@@ -271,13 +280,11 @@
       .charm-roll-label { position: absolute; top: 94px; left: 84px; width: 312px; text-align: center; font-size: 19px; font-weight: 700; color: #c8cdd9; }
       .charm-stage { position: absolute; top: 122px; left: 48px; width: 384px; height: 196px; display: flex; align-items: center; justify-content: center; gap: 20px; }
       .charm-stage .die.big { width: 150px; height: 150px; }
-      .charm-stage .die.big .num { font-size: 4.2rem; }
-      .charm-stage .die.big .num.small-num { font-size: 3rem; }
       .charm-total { position: absolute; top: 320px; left: 48px; width: 384px; text-align: center; font-size: 20px; color: #c8cdd9; min-height: 26px; }
       .charm-total b { color: #fff; font-size: 24px; }
       .charm-roll { position: absolute; top: 352px; left: 64px; width: 238px; height: 76px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 26px; font-weight: 800; letter-spacing: .05em; }
       .charm-setup-open { position: absolute; top: 352px; left: 314px; width: 102px; height: 76px; border: 2px solid #333947; border-radius: 999px; background: #23262e; color: #fff; font-size: 16px; font-weight: 700; }
-      .charm-hint { position: absolute; bottom: 10px; left: 90px; width: 300px; text-align: center; font-size: 12px; color: #596274; }
+      .charm-hint { position: absolute; bottom: 20px; left: 72px; width: 336px; text-align: center; white-space: nowrap; font-size: 15px; line-height: 20px; color: #a7adbb; }
       /* Asleep-sensor control: sits just below the camera zone; the die name
          steps down to stay readable while it shows. */
       .charm-sensor { position: absolute; top: 66px; left: 72px; width: 336px; height: 48px; z-index: 6; display: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; overflow: hidden; }
@@ -940,6 +947,81 @@
           return s + "</span>";
         }
 
+        /* ---------------- Die shapes ----------------
+           Outline and faces of each polyhedral die on a 100 × 100 grid, seen
+           with one face towards you. shade lightens (+) or darkens (−) the
+           finish; light comes from the upper left. The front face is left
+           plain so the number sits on the finish itself. */
+        function around(radius, degrees) {
+          return degrees.map(function (d) {
+            var a = d * Math.PI / 180;
+            return [50 + radius * Math.cos(a), 50 - radius * Math.sin(a)];
+          });
+        }
+        var SHAPES = (function () {
+          var shapes = {
+            d4: {
+              outline: [[50, 2], [98, 96], [2, 96]],
+              faces: [
+                { shade: 0.26, pts: [[50, 2], [50, 20], [15, 88], [2, 96]] },
+                { shade: -0.2, pts: [[50, 2], [98, 96], [85, 88], [50, 20]] },
+                { shade: -0.36, pts: [[2, 96], [15, 88], [85, 88], [98, 96]] }
+              ]
+            },
+            d8: {
+              outline: [[50, 0], [97, 64], [50, 100], [3, 64]],
+              faces: [
+                { shade: 0.22, pts: [[50, 0], [9, 64], [3, 64]] },
+                { shade: -0.2, pts: [[50, 0], [97, 64], [91, 64]] },
+                { shade: -0.34, pts: [[3, 64], [97, 64], [50, 100]] }
+              ]
+            },
+            d10: {
+              outline: [[50, 0], [98, 40], [98, 60], [50, 100], [2, 60], [2, 40]],
+              faces: [
+                { shade: 0.24, pts: [[50, 0], [16, 62], [2, 60], [2, 40]] },
+                { shade: -0.18, pts: [[50, 0], [98, 40], [98, 60], [84, 62]] },
+                { shade: -0.26, pts: [[2, 60], [16, 62], [50, 79], [50, 100]] },
+                { shade: -0.42, pts: [[98, 60], [84, 62], [50, 79], [50, 100]] }
+              ]
+            }
+          };
+          /* d12: a pentagon in front, ringed by five more */
+          var ring = [], front = [], k;
+          for (k = 0; k < 10; k++) ring.push(90 - k * 36);
+          for (k = 0; k < 5; k++) front.push(90 - k * 72);
+          var outer = around(50, ring), inner = around(32, front);
+          var shade12 = [-0.06, -0.3, -0.42, -0.16, 0.26];
+          shapes.d12 = { outline: outer, faces: shade12.map(function (shade, f) {
+            return { shade: shade, pts: [inner[f], outer[2 * f], outer[2 * f + 1], outer[(2 * f + 2) % 10], inner[(f + 1) % 5]] };
+          }) };
+          /* d20: a triangle in front; three faces share its sides and six
+             more fill in to the hexagon edge */
+          var hex = around(50, [90, 30, -30, -90, -150, 150]);
+          var tri = [[50, 13], [82, 68], [18, 68]];
+          shapes.d20 = { outline: hex, faces: [
+            { shade: -0.12, pts: [tri[0], hex[1], tri[1]] },
+            { shade: -0.34, pts: [tri[1], hex[3], tri[2]] },
+            { shade: 0.16, pts: [tri[2], hex[5], tri[0]] },
+            { shade: 0.04, pts: [tri[0], hex[0], hex[1]] },
+            { shade: 0.3, pts: [tri[0], hex[5], hex[0]] },
+            { shade: -0.26, pts: [tri[1], hex[1], hex[2]] },
+            { shade: -0.44, pts: [tri[1], hex[2], hex[3]] },
+            { shade: -0.24, pts: [tri[2], hex[3], hex[4]] },
+            { shade: -0.04, pts: [tri[2], hex[4], hex[5]] }
+          ] };
+          return shapes;
+        })();
+        function bodyHTML(shape) {
+          function points(pts, unit) {
+            return pts.map(function (q) { return q[0].toFixed(1) + unit + " " + q[1].toFixed(1) + unit; }).join(",");
+          }
+          var faces = shape.faces.map(function (f) {
+            return '<polygon points="' + points(f.pts, "") + '" fill="' + (f.shade < 0 ? "#000" : "#fff") + '" fill-opacity="' + Math.abs(f.shade) + '"/>';
+          }).join("");
+          return '<span class="die-body" style="clip-path:polygon(' + points(shape.outline, "%") + ')"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+            '<g stroke="#fff" stroke-opacity=".28" stroke-width=".9" stroke-linejoin="round">' + faces + "</g></svg></span>";
+        }
         /* What is printed on a die, apart from the die itself, so the face
            can change mid-roll without rebuilding the moving element. */
         function faceHTML(mode, value) {
@@ -947,7 +1029,8 @@
           return '<span class="' + (value >= 100 ? "num small-num" : "num") + '">' + value + "</span>";
         }
         function dieHTML(mode, value) {
-          var open = '<div class="die big shape-' + (mode.sides === 6 ? "d6" : mode.id) + '" data-theme="' + state.theme + '"';
+          var shape = SHAPES[mode.id];
+          var open = '<div class="die big ' + (shape ? "faceted " : "") + "shape-" + (mode.sides === 6 ? "d6" : mode.id) + '" data-theme="' + state.theme + '"';
           if (mode.id === "coin") {
             var edge = "";
             for (var z = -3; z <= 3; z += 2) edge += '<i class="coin-edge" style="transform:translateZ(' + z + 'px)"></i>';
@@ -955,7 +1038,7 @@
               '<span class="coin-face coin-heads"><span class="num" title="Heads">H</span></span>' +
               '<span class="coin-face coin-tails"><span class="num" title="Tails">T</span></span></div>';
           }
-          return open + ">" + faceHTML(mode, value) + "</div>";
+          return open + ">" + (shape ? bodyHTML(shape) : "") + '<span class="face">' + faceHTML(mode, value) + "</span></div>";
         }
 
         function resultText(mode, values) {
@@ -1046,7 +1129,7 @@
             if (quarter > 0) { do { v = randInt(mode.sides); } while (v === shown[d]); }
             if (v === shown[d]) return;
             shown[d] = v;
-            dice[d].innerHTML = faceHTML(mode, v);
+            dice[d].querySelector(".face").innerHTML = faceHTML(mode, v);
           }
           function frame() {
             var t = (performance.now() - startedAt) / 1000;
@@ -1067,7 +1150,7 @@
                 dice[d].style.transform = coinTransform(0, 1, finalValues[d] === 1 ? 0 : 180);
               } else {
                 dice[d].style.transform = "";
-                dice[d].innerHTML = faceHTML(mode, finalValues[d]);
+                dice[d].querySelector(".face").innerHTML = faceHTML(mode, finalValues[d]);
               }
             }
             state.rolling = false;
