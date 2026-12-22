@@ -16,8 +16,10 @@ runs fine in any modern browser — just open `index.html`.
 
 - **Classic 2×d6** — two regular six-sided dice with real pips and a total
 - **Full D&D set** — d4, d6, d8, d10, d12, d20, and percentile d100, each
-  die drawn in its proper shape with a tumble animation
-- **Coin flip** — heads or tails, with a metallic spin-and-ding sound
+  die drawn in its proper shape. Dice hop on the same bounces you hear and
+  slow down onto their result
+- **Coin flip** — a two-sided coin that turns end over end and lands on heads
+  or tails, with a metallic spin-and-ding sound
 - **Recent rolls** — a short history of your latest results
 - **Shake to roll** — shake the device on the roll screen to roll (uses the
   motion sensors; a tap-to-enable control appears on the Charm if the

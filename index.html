@@ -125,22 +125,27 @@
       .shape-d12 { clip-path: polygon(50% 0%, 98% 35%, 79% 91%, 21% 91%, 2% 35%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
       .shape-d20 { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); box-shadow: none; filter: drop-shadow(0 14px 16px rgba(0,0,0,.3)); }
       .shape-d4 .num { transform: translateY(38%); }
-      .shape-coin { border-radius: 50%; }
+      .shape-d4 { transform-origin: 50% 64%; }
+      /* The coin is a real two-sided disc: a face each side and a few darker
+         discs between them, which show as its edge when it turns side-on. */
+      .die.shape-coin { border-radius: 50%; background: none; box-shadow: 0 14px 28px rgba(0,0,0,.28); transform-style: preserve-3d; }
+      .coin-face, .coin-edge { position: absolute; inset: 0; border-radius: 50%; background: var(--die-bg); }
+      .coin-face { display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), inset 0 -14px 24px rgba(0,0,0,.18), inset 0 12px 20px rgba(255,255,255,.18); }
+      .coin-face::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 2px solid var(--die-ink); opacity: .35; }
+      .coin-heads { transform: translateZ(4px); }
+      .coin-tails { transform: rotateX(180deg) translateZ(4px); }
+      .coin-edge { filter: brightness(.6); }
 
       /* Pips */
       .pips { position: absolute; inset: 14%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
       .pips i { display: block; width: 62%; height: 62%; margin: auto; border-radius: 50%; background: var(--die-pip, #fff); box-shadow: inset 0 2px 3px rgba(0,0,0,.3); opacity: 0; }
       .pips i.on { opacity: 1; }
 
-      @keyframes tumble {
-        0% { transform: rotate(0deg) scale(1); }
-        25% { transform: rotate(-9deg) scale(1.06) translateY(-6px); }
-        50% { transform: rotate(7deg) scale(.97) translateY(3px); }
-        75% { transform: rotate(-5deg) scale(1.04) translateY(-4px); }
-        100% { transform: rotate(0deg) scale(1); }
-      }
-      .rolling { animation: tumble .16s linear infinite; }
-      @media (prefers-reduced-motion: reduce) { .rolling { animation: none; } }
+      /* Rolling is animated from script (see "Motion"). The cast shadow is
+         left out meanwhile, so it doesn't swing around with the die. */
+      .die.big { transition: box-shadow .2s ease-out; }
+      .die.big.rolling { will-change: transform; box-shadow: inset 0 0 0 2px rgba(0,0,0,.12), inset 0 -14px 24px rgba(0,0,0,.18), inset 0 12px 20px rgba(255,255,255,.18); }
+      .die.big.rolling:not(.shape-d6):not(.shape-d100) { box-shadow: none; }
 
       /* ---------- App layout ---------- */
       #app { max-width: 640px; margin: 0 auto; padding: 32px 18px 88px; }
@@ -820,23 +825,11 @@
            (real bounce physics), rolls and rattles across the surface
            between bounces, then scrapes to a stop. Timed to the tumble
            animation. finalValues decides the coin ding and d20 extras. */
-        function playRollSound(mode, finalValues) {
-          if (!ensureAudio()) return;
-          var now = audioCtx.currentTime + 0.01;
-          if (mode.id === "coin") {
-            for (var s = 0; s < 7; s++) {
-              metalPing(now + s * 0.062, s % 2 ? 3350 : 2750, 0.13 - s * 0.008, 0.12);
-            }
-            var heads = finalValues[0] === 1;
-            metalPing(now + 0.44, heads ? 2093 : 1568, 0.3, 0.65);
-            if (heads) metalPing(now + 0.44, 3136, 0.1, 0.4);
-            return;
-          }
-          var p = SOUND_PROFILES[mode.id] || SOUND_PROFILES.d6;
-          var dur = p.rollDur;
-          /* Bounce schedule: first hit is the hardest; each bounce lands
-             sooner after the last and with less force, like a real die
-             shedding energy on a tabletop. */
+        /* When the die hits the table and how hard, shared by the sound and
+           the motion so each bounce is seen as it is heard. First hit is the
+           hardest; each bounce lands sooner after the last and with less
+           force, like a real die shedding energy on a tabletop. */
+        function bounceSchedule(dur) {
           var times = [0], vels = [1];
           var t = 0, gap = 0.15 + Math.random() * 0.03, v = 1;
           while (true) {
@@ -846,6 +839,24 @@
             if (t > dur - 0.14 || v < 0.14) break;
             times.push(t); vels.push(v);
           }
+          return { times: times, vels: vels, gap: gap };
+        }
+        function playRollSound(mode, finalValues, plan) {
+          if (!ensureAudio()) return;
+          var now = audioCtx.currentTime + 0.01;
+          if (mode.id === "coin") {
+            /* One ping per half turn in the air, then the landing ding */
+            for (var s = 0; s < plan.halfTurns; s++) {
+              metalPing(now + s * COIN.flight / plan.halfTurns, s % 2 ? 3350 : 2750, 0.13 - s * 0.007, 0.12);
+            }
+            var heads = finalValues[0] === 1;
+            metalPing(now + COIN.flight, heads ? 2093 : 1568, 0.3, 0.65);
+            if (heads) metalPing(now + COIN.flight, 3136, 0.1, 0.4);
+            return;
+          }
+          var p = SOUND_PROFILES[mode.id] || SOUND_PROFILES.d6;
+          var dur = p.rollDur;
+          var times = plan.times, vels = plan.vels, gap = plan.gap;
           for (var i = 0; i < times.length; i++) {
             diceHit(now + times[i], 0.24 + vels[i] * 0.34, p.base, p.weight, 1);
             if (p.pair) {
@@ -929,17 +940,22 @@
           return s + "</span>";
         }
 
+        /* What is printed on a die, apart from the die itself, so the face
+           can change mid-roll without rebuilding the moving element. */
+        function faceHTML(mode, value) {
+          if (mode.sides === 6) return pipsHTML(value);
+          return '<span class="' + (value >= 100 ? "num small-num" : "num") + '">' + value + "</span>";
+        }
         function dieHTML(mode, value) {
+          var open = '<div class="die big shape-' + (mode.sides === 6 ? "d6" : mode.id) + '" data-theme="' + state.theme + '"';
           if (mode.id === "coin") {
-            var face = value === 1 ? "H" : "T";
-            var word = value === 1 ? "Heads" : "Tails";
-            return '<div class="die big shape-coin" data-theme="' + state.theme + '"><span class="num" title="' + word + '">' + face + "</span></div>";
+            var edge = "";
+            for (var z = -3; z <= 3; z += 2) edge += '<i class="coin-edge" style="transform:translateZ(' + z + 'px)"></i>';
+            return open + ' data-side="' + value + '" style="transform:' + coinTransform(0, 1, value === 1 ? 0 : 180) + '">' + edge +
+              '<span class="coin-face coin-heads"><span class="num" title="Heads">H</span></span>' +
+              '<span class="coin-face coin-tails"><span class="num" title="Tails">T</span></span></div>';
           }
-          if (mode.sides === 6) {
-            return '<div class="die big shape-d6" data-theme="' + state.theme + '">' + pipsHTML(value) + "</div>";
-          }
-          var cls = value >= 100 ? "num small-num" : "num";
-          return '<div class="die big shape-' + mode.id + '" data-theme="' + state.theme + '"><span class="' + cls + '">' + value + "</span></div>";
+          return open + ">" + faceHTML(mode, value) + "</div>";
         }
 
         function resultText(mode, values) {
@@ -951,52 +967,114 @@
           return { total: values[0], sub: "rolled on a " + mode.label };
         }
 
+        /* ---------------- Motion ----------------
+           Every frame is worked out from the time since the roll began, so
+           the movement stays smooth and in step with the sound even if a
+           frame is late. The result is already decided; the motion only
+           leads up to it. */
+        var COIN = { flight: 0.8, settle: 0.24, rise: 36 };
+        var HOP = 20, TUMBLE_SCALE = 0.8;
+        function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
+        function smooth(n) { n = clamp01(n); return n * n * (3 - 2 * n); }
+        function coinTransform(y, scale, angle) {
+          return "perspective(700px) translateY(" + y.toFixed(2) + "px) scale(" + scale.toFixed(3) + ") rotateX(" + angle.toFixed(2) + "deg)";
+        }
+        /* Coin: tossed up turning end over end, falls back, then rocks to a
+           stop on the side it landed on. */
+        function planCoin(from, to) {
+          return { from: from, halfTurns: (from === to ? 8 : 9) };
+        }
+        function moveCoin(el, plan, t) {
+          var start = plan.from === 1 ? 0 : 180;
+          var end = start + plan.halfTurns * 180;
+          if (t < COIN.flight) {
+            var u = clamp01(t / COIN.flight), arc = 4 * u * (1 - u);
+            el.style.transform = coinTransform(-COIN.rise * arc, 1 - 0.14 * arc, start + (end - start) * u);
+          } else {
+            var w = clamp01((t - COIN.flight) / COIN.settle), fade = (1 - w) * (1 - w);
+            el.style.transform = coinTransform(0, 1, end + 16 * fade * Math.sin(w * Math.PI * 3));
+          }
+        }
+        /* Dice: a little smaller while tumbling (so spinning corners stay
+           clear of each other and the text), hopping on the same bounces the
+           sound plays, with the spin slowing until the die sits upright. */
+        function moveDie(el, plan, dur, dir, t) {
+          var u = clamp01(t / dur);
+          var hop = 0;
+          for (var i = 0; i < plan.times.length; i++) {
+            var next = i + 1 < plan.times.length ? plan.times[i + 1] - plan.times[i] : plan.gap;
+            var k = (t - plan.times[i]) / next;
+            if (k >= 0 && k < 1) hop = HOP * plan.vels[i] * 4 * k * (1 - k);
+          }
+          var angle = 720 * (1 - u) * (1 - u);
+          var scale = 1 - (1 - TUMBLE_SCALE) * smooth(t / 0.1) * (1 - smooth((u - 0.65) / 0.35));
+          el.style.transform = "translateY(" + (-hop).toFixed(2) + "px) rotate(" + (dir * angle).toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+          return Math.floor(angle / 90);
+        }
+
         /* Drop a roll still in progress. Called wherever the dice are put back
            to idle, so an old roll can't land on top of a newly chosen die. */
-        var rollTimer = null;
+        var rollFrame = null;
         function cancelRoll() {
-          clearInterval(rollTimer);
+          window.cancelAnimationFrame(rollFrame);
           state.rolling = false;
         }
         function rollInto(stageEl, totalEl, done) {
           if (state.rolling) return;
           state.rolling = true;
           var mode = modeById(state.mode);
-          var ticks = 0;
-          function draw(values) {
-            var html = "";
-            for (var i = 0; i < values.length; i++) html += dieHTML(mode, values[i]);
-            stageEl.innerHTML = html;
-            var dice = stageEl.querySelectorAll(".die");
-            for (var j = 0; j < dice.length; j++) dice[j].classList.add("rolling");
+          var isCoin = mode.id === "coin";
+          var dice = stageEl.querySelectorAll(".die");
+          var finalValues = [];
+          for (var i = 0; i < mode.count; i++) finalValues.push(randInt(mode.sides));
+          var dur = isCoin ? COIN.flight + COIN.settle : SOUND_PROFILES[mode.id].rollDur;
+          var plan = isCoin ? planCoin(Number(dice[0].dataset.side), finalValues[0]) : bounceSchedule(dur);
+          var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          var spin = Math.random() < 0.5 ? 1 : -1;
+          var quarters = [], shown = [];
+          for (var j = 0; j < dice.length; j++) { quarters.push(8); if (!still) dice[j].classList.add("rolling"); }
+          playRollSound(mode, finalValues, plan);
+          totalEl.textContent = isCoin ? "Flipping…" : "Rolling…";
+          var startedAt = performance.now();
+
+          /* A new face each quarter turn, never the same one twice running;
+             the last quarter turn brings the real result round to upright. */
+          function turnFace(d, quarter) {
+            if (quarter === quarters[d]) return;
+            quarters[d] = quarter;
+            var v = finalValues[d];
+            if (quarter > 0) { do { v = randInt(mode.sides); } while (v === shown[d]); }
+            if (v === shown[d]) return;
+            shown[d] = v;
+            dice[d].innerHTML = faceHTML(mode, v);
           }
-          function fakeValues() {
-            var arr = [];
-            for (var i = 0; i < mode.count; i++) arr.push(randInt(mode.sides));
-            return arr;
-          }
-          var finalValues = fakeValues();
-          playRollSound(mode, finalValues);
-          draw(fakeValues());
-          totalEl.textContent = mode.id === "coin" ? "Flipping…" : "Rolling…";
-          /* Dice tumble for as long as they audibly bounce and roll on
-             the table; the coin keeps its quicker flip. */
-          var totalTicks = mode.id === "coin" ? 5 : Math.max(6, Math.round(((SOUND_PROFILES[mode.id] || SOUND_PROFILES.d6).rollDur * 1000) / 90));
-          rollTimer = setInterval(function () {
-            ticks++;
-            if (ticks >= totalTicks) {
-              clearInterval(rollTimer);
-              var final = finalValues;
-              draw(final);
-              var dice = stageEl.querySelectorAll(".die");
-              for (var j = 0; j < dice.length; j++) dice[j].classList.remove("rolling");
-              state.rolling = false;
-              buzz();
-              done(mode, final);
-            } else {
-              draw(fakeValues());
+          function frame() {
+            var t = (performance.now() - startedAt) / 1000;
+            if (t >= dur) { land(); return; }
+            rollFrame = window.requestAnimationFrame(frame);
+            if (still) return;
+            if (isCoin) { moveCoin(dice[0], plan, t); return; }
+            for (var d = 0; d < dice.length; d++) {
+              /* The second die runs a beat behind and spins the other way */
+              turnFace(d, moveDie(dice[d], plan, dur - d * 0.05, d % 2 ? -spin : spin, Math.max(0, t - d * 0.05)));
             }
-          }, 90);
+          }
+          function land() {
+            for (var d = 0; d < dice.length; d++) {
+              dice[d].classList.remove("rolling");
+              if (isCoin) {
+                dice[d].dataset.side = finalValues[d];
+                dice[d].style.transform = coinTransform(0, 1, finalValues[d] === 1 ? 0 : 180);
+              } else {
+                dice[d].style.transform = "";
+                dice[d].innerHTML = faceHTML(mode, finalValues[d]);
+              }
+            }
+            state.rolling = false;
+            buzz();
+            done(mode, finalValues);
+          }
+          rollFrame = window.requestAnimationFrame(frame);
         }
 
         /* ---------------- App (phone / desktop) ---------------- */
