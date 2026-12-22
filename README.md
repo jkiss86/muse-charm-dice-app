@@ -21,7 +21,11 @@ runs fine in any modern browser — just open `index.html`.
 - **Recent rolls** — a short history of your latest results
 - **Shake to roll** — shake the device on the roll screen to roll (uses the
   motion sensors; a tap-to-enable control appears on the Charm if the
-  sensors are asleep). The ROLL button always works too
+  sensors are asleep). It takes a few quick back-and-forth swings, so an
+  ordinary wrist turn won't set it off. Shake can be toggled on/off, and the
+  ROLL button always works too
+- **Remembers your setup** — finish, die, sound and shake are saved on the
+  device, so after the first time it opens straight to the roll screen
 - **Sound** — synthesized with Web Audio, no audio files. Dice sound like
   they're hitting and rolling on a wooden table (bigger dice hit heavier
   and roll longer), a natural 20 chimes, and a natural 1 thuds low.
@@ -30,20 +34,22 @@ runs fine in any modern browser — just open `index.html`.
 ## Three simple screens
 
 1. **Pick a finish** — choose a finish to start; you can change it any time
-2. **Choose your dice** — pick a die (or the coin) and set sound on/off
+2. **Choose your dice** — pick a die (or the coin) and set sound and
+   shake on/off
 3. **Roll** — just the dice, the total, and the ROLL button (or shake)
 
 ## Pick your finish
 
 A Charm Space can't read your Muse's theme or colors, so Pocket Dice
-opens on a finish picker — 12 finishes in four families:
+opens on a finish picker the first time — 12 finishes in four families:
 
 - **Solids** — Ruby, Sapphire, Emerald
 - **Metals** — Gold, Silver, Copper
 - **Marble** — Carrara, Noir, Verde
 - **Playful** — Galaxy, Sunset, Bubblegum
 
-On the Charm, double-tap or long-press the dice to reopen the finish picker.
+On the Charm, double-tap or long-press the dice to open Setup, then tap
+**‹ Finish** to change the finish.
 
 ## Use it on a Charm
 

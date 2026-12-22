@@ -251,13 +251,15 @@
       .charm-setup-stage .die.big .num { font-size: 3.1rem; }
       .charm-setup-stage .die.big .num.small-num { font-size: 2.3rem; }
       .charm-setup-name { position: absolute; top: 272px; left: 60px; width: 360px; text-align: center; font-size: 28px; font-weight: 800; color: #fff; }
-      .charm-setup-sound { position: absolute; top: 382px; left: 240px; width: 168px; height: 48px; border: 2px solid #333947; border-radius: 999px; background: #1b1e24; color: #f2f3f5; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .charm-setup-sound { position: absolute; top: 382px; left: 176px; width: 124px; height: 48px; border: 2px solid #333947; border-radius: 999px; background: #1b1e24; color: #f2f3f5; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
       .charm-setup-sound svg { width: 20px; height: 20px; flex: none; }
       .charm-setup-sound[aria-pressed="false"] { opacity: .6; }
       .charm-setup-sound[aria-pressed="false"] .snd-waves { display: none; }
       .charm-setup-sound .snd-slash { display: none; }
       .charm-setup-sound[aria-pressed="false"] .snd-slash { display: block; }
-      .charm-setup-back { position: absolute; top: 382px; left: 72px; width: 156px; height: 48px; border-radius: 999px; border: 2px solid #333947; background: transparent; color: #f2f3f5; font-size: 15px; font-weight: 700; }
+      .charm-setup-back { position: absolute; top: 382px; left: 64px; width: 104px; height: 48px; border-radius: 999px; border: 2px solid #333947; background: transparent; color: #f2f3f5; font-size: 15px; font-weight: 700; }
+      .charm-setup-shake { position: absolute; top: 382px; left: 308px; width: 108px; height: 48px; border: 2px solid #333947; border-radius: 999px; background: #1b1e24; color: #f2f3f5; font-size: 15px; font-weight: 700; }
+      .charm-setup-shake[aria-pressed="false"] { opacity: .6; }
       .charm-setup-go { position: absolute; top: 318px; left: 64px; width: 352px; height: 54px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 19px; font-weight: 800; }
 
       .charm-arrow { width: 96px; height: 96px; border-radius: 50%; border: none; background: #23262e; color: #fff; font-size: 44px; line-height: 1; flex: none; }
@@ -271,9 +273,14 @@
       .charm-roll { position: absolute; top: 352px; left: 64px; width: 238px; height: 76px; border: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; font-size: 26px; font-weight: 800; letter-spacing: .05em; }
       .charm-setup-open { position: absolute; top: 352px; left: 314px; width: 102px; height: 76px; border: 2px solid #333947; border-radius: 999px; background: #23262e; color: #fff; font-size: 16px; font-weight: 700; }
       .charm-hint { position: absolute; bottom: 10px; left: 90px; width: 300px; text-align: center; font-size: 12px; color: #596274; }
-      .charm-sensor-start { position: absolute; top: 48px; left: 48px; width: 384px; height: 96px; z-index: 6; border: none; border-radius: 20px; background: #f2f3f5; color: #0b0d12; font-size: 19px; font-weight: 800; line-height: 1.25; display: none; align-items: center; justify-content: center; text-align: center; padding: 12px 24px; }
-      .charm-sensor-start.visible { display: flex; }
-      .charm-sensor-start small { display: block; font-size: 14px; font-weight: 600; color: #4c5261; margin-top: 4px; }
+      /* Asleep-sensor control: sits just below the camera zone; the die name
+         steps down to stay readable while it shows. */
+      .charm-sensor { position: absolute; top: 66px; left: 72px; width: 336px; height: 48px; z-index: 6; display: none; border-radius: 999px; background: #f2f3f5; color: #0b0d12; overflow: hidden; }
+      .sensor-asleep .charm-sensor { display: flex; }
+      .sensor-asleep .charm-roll-label { top: 118px; }
+      .charm-sensor button { height: 48px; border: none; background: transparent; }
+      .charm-sensor-start { flex: 1; padding: 0 0 0 16px; font-size: 17px; font-weight: 800; white-space: nowrap; }
+      .charm-sensor-dismiss { flex: none; width: 56px; font-size: 18px; font-weight: 700; }
     </style>
   </head>
   <body>
@@ -354,6 +361,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"></path><path class="snd-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path><path class="snd-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"></path><line class="snd-slash" x1="16" y1="9" x2="22" y2="15"></line><line class="snd-slash" x1="22" y1="9" x2="16" y2="15"></line></svg>
             <span class="charm-sound-label">Sound on</span>
           </button>
+          <button class="charm-setup-shake" id="charm-setup-shake" type="button" aria-pressed="true">Shake on</button>
         </div>
         <!-- Roller -->
         <div class="charm-page" id="charm-roll">
@@ -362,7 +370,10 @@
           <div class="charm-total" id="charm-total">Tap roll</div>
           <button class="charm-roll" id="charm-roll-btn" type="button">ROLL</button>
           <button class="charm-setup-open" id="charm-roll-setup" type="button">Setup</button>
-          <button class="charm-sensor-start" id="charm-sensor-start" type="button"><span><span id="charm-sensor-title">Tap to turn on shake-to-roll</span><small>Starts the motion sensors</small></span></button>
+          <div class="charm-sensor">
+            <button class="charm-sensor-start" id="charm-sensor-start" type="button"><span id="charm-sensor-title">Tap to turn on shake-to-roll</span></button>
+            <button class="charm-sensor-dismiss" id="charm-sensor-dismiss" type="button" aria-label="Turn shake off">✕</button>
+          </div>
           <div class="charm-hint" id="charm-hint">shake to roll · double-tap dice for setup</div>
         </div>
       </div>
@@ -413,7 +424,34 @@
           "d100": { base: 1250, weight: 0.8,  rollDur: 0.88 }
         };
 
-        var state = { theme: "ruby", mode: "2d6", rolling: false, history: [], soundOn: true, shakeOn: true };
+        var state = { theme: "ruby", mode: "2d6", rolling: false, history: [], soundOn: true, shakeOn: true, setupDone: false };
+
+        /* ---------------- Remembered settings ----------------
+           Finish, die, sound and shake are kept on this device so the next
+           launch can go straight to the roll screen. Storage may be blocked
+           or hold something unexpected, so every value is checked and the
+           defaults above stand in for anything unusable. */
+        var SETTINGS_KEY = "pocket-dice-settings";
+        function hasId(list, id) { return list.some(function (item) { return item.id === id; }); }
+        function loadSettings() {
+          var saved = null;
+          try { saved = JSON.parse(window.localStorage.getItem(SETTINGS_KEY)); } catch (e) {}
+          if (!saved || typeof saved !== "object") return;
+          if (hasId(THEMES, saved.theme)) state.theme = saved.theme;
+          if (hasId(MODES, saved.mode)) state.mode = saved.mode;
+          if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
+          if (typeof saved.shakeOn === "boolean") state.shakeOn = saved.shakeOn;
+          state.setupDone = saved.setupDone === true;
+        }
+        function saveSettings() {
+          try {
+            window.localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+              theme: state.theme, mode: state.mode, soundOn: state.soundOn,
+              shakeOn: state.shakeOn, setupDone: state.setupDone
+            }));
+          } catch (e) {}
+        }
+        loadSettings();
 
         function randInt(max) {
           var buf = new Uint32Array(1);
@@ -428,14 +466,27 @@
            Motion comes from the Generic Sensor API (Accelerometer +
            Gyroscope) where it exists — that's what the Muse Charm
            provides — with DeviceMotionEvent as the phone fallback.
-           Sensors deliver nothing until the first touch, so they are
-           (re)started from tap/click handlers, and a stale check shows
-           the tap-to-start control on the Charm when readings stop.
-           A shake = the acceleration magnitude swinging well away from
-           gravity (or a fast gyroscope spin) at least twice within
-           ~0.9s. Two peaks keeps a single jolt — a tap, setting the
-           device down — from rolling. */
-        var shake = { acc: null, gyro: null, motionListening: false, lastReading: 0, peaks: [], lastPeakAt: 0, lastTriggerAt: 0 };
+           Sensors deliver nothing until the first touch, and can stall
+           later, so whenever readings have stopped they are rebuilt from
+           scratch: on every tap, when the page comes back into view, and
+           by a slow watchdog.
+           A shake = SHAKE.swings separate swings within SHAKE.windowMs.
+           Going over the limit starts one swing; the next only counts once
+           the motion has died down or turned the other way. So one long
+           wrist turn is a single swing however long it lasts, and turning
+           the wrist to look and back again is only two. */
+        var SHAKE = {
+          swings: 3, windowMs: 900, minGapMs: 70, cooldownMs: 1500,
+          accelOver: 11, accelRest: 5,   /* m/s² away from gravity */
+          gyroOver: 5, gyroRest: 2.5     /* rad/s */
+        };
+        var STALE_MS = 2000, RESTART_MS = 3500, MAX_AUTO_RESTARTS = 5;
+        function newSwingTracker() { return { swinging: false, dir: null, times: [] }; }
+        var shake = {
+          acc: null, gyro: null, motionListening: false,
+          lastReading: 0, lastGenericAccel: 0, lastStartAt: 0, autoRestarts: 0, accelFailed: false,
+          accelSwings: newSwingTracker(), gyroSwings: newSwingTracker(), lastTriggerAt: 0
+        };
         function isRollScreenVisible() {
           if (document.documentElement.dataset.hatchTarget === "charm") {
             var cp = document.getElementById("charm-roll");
@@ -444,71 +495,115 @@
           var av = document.getElementById("view-roll");
           return !!(av && av.classList.contains("active"));
         }
-        function registerShakePeak(now) {
-          if (now - shake.lastPeakAt < 130) return;
-          shake.lastPeakAt = now;
-          shake.peaks.push(now);
-          shake.peaks = shake.peaks.filter(function (t) { return now - t < 900; });
-          if (shake.peaks.length < 2) return;
-          shake.peaks = [];
+        /* Accelerometer and gyroscope each keep their own count, so one jolt
+           felt by both is not mistaken for two swings. */
+        function trackSwing(tracker, amount, over, rest, x, y, z) {
+          var now = Date.now();
+          if (amount < rest) { tracker.swinging = false; return; }
+          if (amount <= over) return;
+          var d = tracker.dir;
+          var reversed = !!d && (x * d[0] + y * d[1] + z * d[2]) < 0;
+          if (tracker.swinging && !reversed) return;
+          var last = tracker.times[tracker.times.length - 1];
+          if (last && now - last < SHAKE.minGapMs) return;
+          tracker.swinging = true;
+          tracker.dir = [x, y, z];
+          tracker.times.push(now);
+          tracker.times = tracker.times.filter(function (t) { return now - t < SHAKE.windowMs; });
+          if (tracker.times.length >= SHAKE.swings) onShake(now);
+        }
+        function onShake(now) {
+          shake.accelSwings.times = [];
+          shake.gyroSwings.times = [];
           if (!state.shakeOn || state.rolling) return;
-          if (now - shake.lastTriggerAt < 1500) return;
+          if (now - shake.lastTriggerAt < SHAKE.cooldownMs) return;
           if (!isRollScreenVisible()) return;
           shake.lastTriggerAt = now;
           var btn = document.getElementById(document.documentElement.dataset.hatchTarget === "charm" ? "charm-roll-btn" : "roll-btn");
           if (btn) btn.click();
         }
-        function feedAccel(x, y, z) {
+        function noteReading() { shake.lastReading = Date.now(); shake.autoRestarts = 0; }
+        /* rest is the magnitude at rest: gravity, or 0 when the browser has
+           already taken gravity out. */
+        function feedAccel(x, y, z, rest) {
           if (x == null || y == null || z == null) return;
-          shake.lastReading = Date.now();
+          noteReading();
           var mag = Math.sqrt(x * x + y * y + z * z);
-          if (Math.abs(mag - 9.81) > 11) registerShakePeak(shake.lastReading);
+          trackSwing(shake.accelSwings, Math.abs(mag - rest), SHAKE.accelOver, SHAKE.accelRest, x, y, z);
         }
         function feedGyro(x, y, z) {
           if (x == null || y == null || z == null) return;
-          shake.lastReading = Date.now();
-          var spin = Math.sqrt(x * x + y * y + z * z);
-          if (spin > 5) registerShakePeak(shake.lastReading);
+          noteReading();
+          trackSwing(shake.gyroSwings, Math.sqrt(x * x + y * y + z * z), SHAKE.gyroOver, SHAKE.gyroRest, x, y, z);
         }
         function onDeviceMotion(e) {
-          var a = e.accelerationIncludingGravity || e.acceleration;
-          if (a) feedAccel(a.x, a.y, a.z);
+          /* Only a backup: the two sources can disagree on axis direction,
+             so never mix them. */
+          if (Date.now() - shake.lastGenericAccel < STALE_MS) return;
+          var g = e.accelerationIncludingGravity, a = e.acceleration;
+          if (g && g.x != null) feedAccel(g.x, g.y, g.z, 9.81);
+          else if (a) feedAccel(a.x, a.y, a.z, 0);
         }
-        function startSensors() {
-          /* Generic Sensor API (Charm, Chrome) */
+        function sensorsStale() { return Date.now() - shake.lastReading > STALE_MS; }
+        function stopSensors() {
+          ["acc", "gyro"].forEach(function (key) {
+            var old = shake[key];
+            shake[key] = null;
+            if (old) { try { old.stop(); } catch (e) {} }
+          });
+          shake.accelSwings = newSwingTracker();
+          shake.gyroSwings = newSwingTracker();
+        }
+        /* Build and start one Generic Sensor. Events from an object that has
+           since been replaced are ignored. */
+        function openSensor(key, Sensor, onReading) {
+          var s;
+          try {
+            s = new Sensor({ frequency: 60 });
+            shake[key] = s;
+            s.addEventListener("reading", function () { if (shake[key] === s) onReading(s); });
+            s.addEventListener("error", function () {
+              if (shake[key] !== s) return;
+              shake[key] = null;
+              if (key === "acc") { shake.accelFailed = true; startMotionFallback(false); }
+            });
+            s.start();
+          } catch (e) { shake[key] = null; }
+        }
+        /* DeviceMotion, for phones without a working sensor API. iPhones ask
+           for permission, which is only allowed from a tap. */
+        function startMotionFallback(fromTap) {
+          if (shake.motionListening || typeof window.DeviceMotionEvent === "undefined") return;
+          function listen() {
+            if (shake.motionListening) return;
+            shake.motionListening = true;
+            window.addEventListener("devicemotion", onDeviceMotion);
+          }
+          if (typeof DeviceMotionEvent.requestPermission !== "function") { listen(); return; }
+          if (!fromTap) return;
+          DeviceMotionEvent.requestPermission().then(function (res) {
+            if (res === "granted") listen();
+          }).catch(function () {});
+        }
+        function startSensors(fromTap) {
+          /* A tap that starts the sensors also unlocks audio. */
+          if (fromTap) ensureAudio();
+          if (!state.shakeOn || !sensorsStale()) return;
+          stopSensors();
+          shake.lastStartAt = Date.now();
           if (typeof Accelerometer !== "undefined") {
-            if (!shake.acc) {
-              try {
-                shake.acc = new Accelerometer({ frequency: 60 });
-                shake.acc.addEventListener("reading", function () { feedAccel(shake.acc.x, shake.acc.y, shake.acc.z); });
-                shake.acc.addEventListener("error", function () { shake.acc = null; });
-              } catch (e) { shake.acc = null; }
-            }
-            if (shake.acc) { try { shake.acc.start(); } catch (e) {} }
+            openSensor("acc", Accelerometer, function (s) {
+              shake.lastGenericAccel = Date.now();
+              shake.accelFailed = false;
+              feedAccel(s.x, s.y, s.z, 9.81);
+            });
           }
           if (typeof Gyroscope !== "undefined") {
-            if (!shake.gyro) {
-              try {
-                shake.gyro = new Gyroscope({ frequency: 60 });
-                shake.gyro.addEventListener("reading", function () { feedGyro(shake.gyro.x, shake.gyro.y, shake.gyro.z); });
-                shake.gyro.addEventListener("error", function () { shake.gyro = null; });
-              } catch (e) { shake.gyro = null; }
-            }
-            if (shake.gyro) { try { shake.gyro.start(); } catch (e) {} }
+            openSensor("gyro", Gyroscope, function (s) { feedGyro(s.x, s.y, s.z); });
           }
-          /* DeviceMotion fallback (phones without the sensor API) */
-          if (!shake.acc && !shake.motionListening && typeof window.DeviceMotionEvent !== "undefined") {
-            if (typeof DeviceMotionEvent.requestPermission === "function") {
-              DeviceMotionEvent.requestPermission().then(function (res) {
-                if (res === "granted") { window.addEventListener("devicemotion", onDeviceMotion); shake.motionListening = true; }
-              }).catch(function () {});
-            } else {
-              window.addEventListener("devicemotion", onDeviceMotion);
-              shake.motionListening = true;
-            }
-          }
-          /* A tap that starts the sensors also unlocks audio. */
-          ensureAudio();
+          /* Errors arrive after the tap is over, so a sensor that failed last
+             time counts as missing now, while permission can be asked for. */
+          if (!shake.acc || shake.accelFailed) startMotionFallback(fromTap);
         }
         function updateShakeUI() {
           var on = state.shakeOn, verb = wordsFor(modeById(state.mode)).verb;
@@ -518,26 +613,56 @@
             document.getElementById("shake-btn-label").textContent = on ? "Shake on" : "Shake off";
           }
           var hint = document.getElementById("shake-hint");
+          var charmBtn = document.getElementById("charm-setup-shake");
+          if (charmBtn) {
+            charmBtn.setAttribute("aria-pressed", on ? "true" : "false");
+            charmBtn.textContent = on ? "Shake on" : "Shake off";
+          }
           if (hint) hint.textContent = on ? "You can also shake your phone to " + verb + "." : "Shake to " + verb + " is off.";
         }
         function toggleShake() {
           state.shakeOn = !state.shakeOn;
-          if (state.shakeOn) startSensors();
-          updateShakeUI();
+          if (state.shakeOn) startSensors(true);
+          else stopSensors();
+          updateActionWords();
+          checkSensorStale();
+          saveSettings();
           buzz();
         }
         /* While no reading has arrived for 2s the sensors are asleep:
-           on the Charm, show the big tap-to-start control at the top of
-           the safe box; in the app, adjust the hint. */
+           on the Charm, show the tap-to-start control below the camera
+           (after a moment's grace at launch); in the app, adjust the hint. */
+        var launchedAt = Date.now();
         function checkSensorStale() {
-          var stale = Date.now() - shake.lastReading > 2000;
-          var prompt = document.getElementById("charm-sensor-start");
-          if (prompt) prompt.classList.toggle("visible", stale && state.shakeOn);
+          var stale = sensorsStale();
+          var rollPage = document.getElementById("charm-roll");
+          if (rollPage) rollPage.classList.toggle("sensor-asleep", stale && state.shakeOn && Date.now() - launchedAt > STALE_MS);
           var hint = document.getElementById("shake-hint");
           if (hint && state.shakeOn && document.documentElement.dataset.hatchTarget !== "charm") {
             var verb = wordsFor(modeById(state.mode)).verb;
             hint.textContent = stale ? "Tap the screen once to wake the motion sensor, then shake to " + verb + "." : "You can also shake your phone to " + verb + ".";
           }
+        }
+        /* Runs from requestAnimationFrame because timers are throttled in the
+           Charm's WebView; it does real work only twice a second and stops by
+           itself while the page is hidden. Automatic restarts give up after a
+           few tries with no reading — a tap always tries again. */
+        var lastSensorCheck = 0;
+        function sensorWatchdog() {
+          window.requestAnimationFrame(sensorWatchdog);
+          var now = Date.now();
+          if (now - lastSensorCheck < 500) return;
+          lastSensorCheck = now;
+          checkSensorStale();
+          if (state.shakeOn && sensorsStale() && now - shake.lastStartAt > RESTART_MS && shake.autoRestarts < MAX_AUTO_RESTARTS) {
+            shake.autoRestarts++;
+            startSensors(false);
+          }
+        }
+        function onPageBack() {
+          if (document.hidden) return;
+          shake.autoRestarts = 0;
+          startSensors(false);
         }
 
         /* ---------------- Sound (Web Audio, no files) ----------------
@@ -763,6 +888,7 @@
         function toggleSound() {
           state.soundOn = !state.soundOn;
           updateSoundUI();
+          saveSettings();
           if (state.soundOn) playPreview(modeById(state.mode));
           buzz();
         }
@@ -788,7 +914,7 @@
           setText("setup-go-btn", "Start " + w.doing + " ›");
           setText("charm-roll-btn", w.verb.toUpperCase());
           setText("charm-setup-go", "Start " + w.doing + " ›");
-          setText("charm-hint", "shake to " + w.verb + " · double-tap " + w.thing + " for setup");
+          setText("charm-hint", (state.shakeOn ? "shake to " + w.verb + " · " : "") + "double-tap " + w.thing + " for setup");
           setText("charm-sensor-title", "Tap to turn on shake-to-" + w.verb);
           updateShakeUI();
         }
@@ -825,6 +951,13 @@
           return { total: values[0], sub: "rolled on a " + mode.label };
         }
 
+        /* Drop a roll still in progress. Called wherever the dice are put back
+           to idle, so an old roll can't land on top of a newly chosen die. */
+        var rollTimer = null;
+        function cancelRoll() {
+          clearInterval(rollTimer);
+          state.rolling = false;
+        }
         function rollInto(stageEl, totalEl, done) {
           if (state.rolling) return;
           state.rolling = true;
@@ -849,10 +982,10 @@
           /* Dice tumble for as long as they audibly bounce and roll on
              the table; the coin keeps its quicker flip. */
           var totalTicks = mode.id === "coin" ? 5 : Math.max(6, Math.round(((SOUND_PROFILES[mode.id] || SOUND_PROFILES.d6).rollDur * 1000) / 90));
-          var iv = setInterval(function () {
+          rollTimer = setInterval(function () {
             ticks++;
             if (ticks >= totalTicks) {
-              clearInterval(iv);
+              clearInterval(rollTimer);
               var final = finalValues;
               draw(final);
               var dice = stageEl.querySelectorAll(".die");
@@ -923,17 +1056,22 @@
           document.getElementById(id).classList.add("active");
           resetScrollToTop();
         }
+        function updateThemeUI() {
+          document.getElementById("theme-name").textContent = themeById(state.theme).name;
+          document.getElementById("theme-dot").setAttribute("data-theme", state.theme);
+        }
+        function finishSetup() { state.setupDone = true; saveSettings(); }
         function pickTheme(id) {
           state.theme = id;
-          var t = themeById(id);
-          document.getElementById("theme-name").textContent = t.name;
-          document.getElementById("theme-dot").setAttribute("data-theme", id);
+          saveSettings();
+          updateThemeUI();
           showView("view-setup");
           renderIdle();
           updateSoundNote(modeById(state.mode));
         }
         function setMode(id) {
           state.mode = id;
+          saveSettings();
           dieBtns.querySelectorAll(".die-btn").forEach(function (b) {
             b.setAttribute("aria-pressed", b.dataset.mode === id ? "true" : "false");
           });
@@ -942,6 +1080,7 @@
           updateSoundNote(modeById(id));
         }
         function renderIdle() {
+          cancelRoll();
           var mode = modeById(state.mode);
           var row = document.getElementById("dice-row");
           var html = "";
@@ -952,12 +1091,15 @@
         document.getElementById("theme-btn").addEventListener("click", function () { showView("view-themes"); });
         document.getElementById("setup-btn").addEventListener("click", function () { showView("view-setup"); });
         document.getElementById("setup-back-btn").addEventListener("click", function () { showView("view-themes"); });
-        document.getElementById("setup-go-btn").addEventListener("click", function () { renderIdle(); showView("view-roll"); });
+        document.getElementById("setup-go-btn").addEventListener("click", function () { finishSetup(); renderIdle(); showView("view-roll"); });
         document.getElementById("sound-btn").addEventListener("click", toggleSound);
         document.getElementById("shake-btn").addEventListener("click", toggleShake);
-        updateShakeUI();
+        updateActionWords();
         updateSoundNote(modeById(state.mode));
         updateSoundUI();
+        updateThemeUI();
+        /* Set up before? Skip straight to rolling. */
+        if (state.setupDone) { renderIdle(); showView("view-roll"); }
         document.getElementById("roll-btn").addEventListener("click", function () {
           rollInto(document.getElementById("dice-row"), document.getElementById("total-line"), function (mode, values) {
             var line = document.getElementById("total-line");
@@ -1011,6 +1153,7 @@
               b.innerHTML = '<span class="die mini" data-theme="' + t.id + '"></span><span>' + t.name + "</span>";
               b.addEventListener("click", function () {
                 state.theme = t.id;
+                saveSettings();
                 showCharmPage("charm-setup");
                 charmSetupRender();
               });
@@ -1027,7 +1170,7 @@
           var charmStage = document.getElementById("charm-stage");
           var charmTotal = document.getElementById("charm-total");
           var charmSetupStage = document.getElementById("charm-setup-stage");
-          var modeIdx = 0;
+          var modeIdx = MODES.indexOf(modeById(state.mode));
           function diceIdleHTML(mode) {
             var html = "";
             for (var i = 0; i < mode.count; i++) html += dieHTML(mode, mode.id === "coin" ? 1 : Math.min(6, mode.sides));
@@ -1043,6 +1186,7 @@
             charmSetupStage.innerHTML = diceIdleHTML(mode);
           }
           function charmRollIdle() {
+            cancelRoll();
             var mode = MODES[modeIdx];
             state.mode = mode.id;
             document.getElementById("charm-roll-label").textContent = mode.label + " · " + themeById(state.theme).name;
@@ -1052,12 +1196,13 @@
           var charmSetupSound = document.getElementById("charm-setup-sound");
           if (charmSetupSound) charmSetupSound.addEventListener("click", function (e) { e.stopPropagation(); toggleSound(); });
           document.getElementById("charm-setup-back").addEventListener("click", function () { showCharmPage("charm-themes"); });
-          document.getElementById("charm-setup-go").addEventListener("click", function () { charmRollIdle(); showCharmPage("charm-roll"); buzz(); });
+          document.getElementById("charm-setup-go").addEventListener("click", function () { finishSetup(); charmRollIdle(); showCharmPage("charm-roll"); buzz(); });
           document.getElementById("charm-roll-setup").addEventListener("click", function () { charmSetupRender(); showCharmPage("charm-setup"); });
           updateSoundUI();
           function stepMode(d) {
             modeIdx = (modeIdx + d + MODES.length) % MODES.length;
             charmSetupRender();
+            saveSettings();
             buzz();
           }
           document.getElementById("charm-prev").addEventListener("click", function () { stepMode(-1); });
@@ -1089,18 +1234,21 @@
             showCharmPage("charm-setup");
           }
           var sensorStartBtn = document.getElementById("charm-sensor-start");
-          if (sensorStartBtn) sensorStartBtn.addEventListener("click", function (e) { e.stopPropagation(); startSensors(); buzz(); });
+          if (sensorStartBtn) sensorStartBtn.addEventListener("click", function (e) { e.stopPropagation(); startSensors(true); buzz(); });
+          document.getElementById("charm-sensor-dismiss").addEventListener("click", function (e) { e.stopPropagation(); toggleShake(); });
+          document.getElementById("charm-setup-shake").addEventListener("click", function (e) { e.stopPropagation(); toggleShake(); });
           charmSetupRender();
           charmRollIdle();
+          if (state.setupDone) showCharmPage("charm-roll");
         }
 
         /* Shake sensors: try to start now (readings only flow after the
-           first touch on the Charm), restart on every tap, and watch for
-           them going stale. */
-        startSensors();
-        document.addEventListener("click", function () { if (state.shakeOn) startSensors(); });
-        setInterval(checkSensorStale, 500);
-        checkSensorStale();
+           first touch on the Charm), and rebuild them if they stall. */
+        startSensors(false);
+        document.addEventListener("click", function () { startSensors(true); });
+        document.addEventListener("visibilitychange", onPageBack);
+        window.addEventListener("pageshow", onPageBack);
+        sensorWatchdog();
       })();
     </script>
   </body>
