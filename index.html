@@ -362,8 +362,8 @@
           <div class="charm-total" id="charm-total">Tap roll</div>
           <button class="charm-roll" id="charm-roll-btn" type="button">ROLL</button>
           <button class="charm-setup-open" id="charm-roll-setup" type="button">Setup</button>
-          <button class="charm-sensor-start" id="charm-sensor-start" type="button"><span>Tap to turn on shake-to-roll<small>Starts the motion sensors</small></span></button>
-          <div class="charm-hint">shake to roll · double-tap dice for setup</div>
+          <button class="charm-sensor-start" id="charm-sensor-start" type="button"><span><span id="charm-sensor-title">Tap to turn on shake-to-roll</span><small>Starts the motion sensors</small></span></button>
+          <div class="charm-hint" id="charm-hint">shake to roll · double-tap dice for setup</div>
         </div>
       </div>
     </section>
@@ -511,14 +511,14 @@
           ensureAudio();
         }
         function updateShakeUI() {
-          var on = state.shakeOn;
+          var on = state.shakeOn, verb = wordsFor(modeById(state.mode)).verb;
           var btn = document.getElementById("shake-btn");
           if (btn) {
             btn.setAttribute("aria-pressed", on ? "true" : "false");
             document.getElementById("shake-btn-label").textContent = on ? "Shake on" : "Shake off";
           }
           var hint = document.getElementById("shake-hint");
-          if (hint) hint.textContent = on ? "You can also shake your phone to roll." : "Shake to roll is off.";
+          if (hint) hint.textContent = on ? "You can also shake your phone to " + verb + "." : "Shake to " + verb + " is off.";
         }
         function toggleShake() {
           state.shakeOn = !state.shakeOn;
@@ -535,7 +535,8 @@
           if (prompt) prompt.classList.toggle("visible", stale && state.shakeOn);
           var hint = document.getElementById("shake-hint");
           if (hint && state.shakeOn && document.documentElement.dataset.hatchTarget !== "charm") {
-            hint.textContent = stale ? "Tap the screen once to wake the motion sensor, then shake to roll." : "You can also shake your phone to roll.";
+            var verb = wordsFor(modeById(state.mode)).verb;
+            hint.textContent = stale ? "Tap the screen once to wake the motion sensor, then shake to " + verb + "." : "You can also shake your phone to " + verb + ".";
           }
         }
 
@@ -772,6 +773,25 @@
         }
 
         function modeById(id) { for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i]; return MODES[0]; }
+        /* A coin is flipped, not rolled: every label that names the action
+           takes its wording from here. */
+        function wordsFor(mode) {
+          return mode.id === "coin"
+            ? { verb: "flip", doing: "flipping", thing: "coin", idle: "Tap flip to toss the coin" }
+            : { verb: "roll", doing: "rolling", thing: "dice", idle: "Tap roll to throw the " + mode.label };
+        }
+        function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+        /* Refresh the action wording after the selected die changes. */
+        function updateActionWords() {
+          var w = wordsFor(modeById(state.mode));
+          setText("roll-btn", w.verb.toUpperCase());
+          setText("setup-go-btn", "Start " + w.doing + " ›");
+          setText("charm-roll-btn", w.verb.toUpperCase());
+          setText("charm-setup-go", "Start " + w.doing + " ›");
+          setText("charm-hint", "shake to " + w.verb + " · double-tap " + w.thing + " for setup");
+          setText("charm-sensor-title", "Tap to turn on shake-to-" + w.verb);
+          updateShakeUI();
+        }
         function themeById(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
 
         /* Pips layout for a d6 face: indexes into a 3x3 grid */
@@ -825,7 +845,7 @@
           var finalValues = fakeValues();
           playRollSound(mode, finalValues);
           draw(fakeValues());
-          totalEl.textContent = "Rolling…";
+          totalEl.textContent = mode.id === "coin" ? "Flipping…" : "Rolling…";
           /* Dice tumble for as long as they audibly bounce and roll on
              the table; the coin keeps its quicker flip. */
           var totalTicks = mode.id === "coin" ? 5 : Math.max(6, Math.round(((SOUND_PROFILES[mode.id] || SOUND_PROFILES.d6).rollDur * 1000) / 90));
@@ -918,6 +938,7 @@
             b.setAttribute("aria-pressed", b.dataset.mode === id ? "true" : "false");
           });
           renderIdle();
+          updateActionWords();
           updateSoundNote(modeById(id));
         }
         function renderIdle() {
@@ -926,7 +947,7 @@
           var html = "";
           for (var i = 0; i < mode.count; i++) html += dieHTML(mode, mode.id === "coin" ? 1 : Math.min(6, mode.sides));
           row.innerHTML = html;
-          document.getElementById("total-line").textContent = "Tap roll to throw the " + mode.label;
+          document.getElementById("total-line").textContent = wordsFor(mode).idle;
         }
         document.getElementById("theme-btn").addEventListener("click", function () { showView("view-themes"); });
         document.getElementById("setup-btn").addEventListener("click", function () { showView("view-setup"); });
@@ -1015,6 +1036,7 @@
           function charmSetupRender() {
             var mode = MODES[modeIdx];
             state.mode = mode.id;
+            updateActionWords();
             document.getElementById("charm-die-name").textContent = mode.label;
             document.getElementById("charm-setup-step").textContent = "Step 2 of 3 · " + themeById(state.theme).name + " finish";
             charmSetupStage.className = "charm-setup-stage" + (mode.count > 1 ? " pair" : "");
@@ -1025,7 +1047,7 @@
             state.mode = mode.id;
             document.getElementById("charm-roll-label").textContent = mode.label + " · " + themeById(state.theme).name;
             charmStage.innerHTML = diceIdleHTML(mode);
-            charmTotal.textContent = "Tap roll";
+            charmTotal.textContent = "Tap " + wordsFor(mode).verb;
           }
           var charmSetupSound = document.getElementById("charm-setup-sound");
           if (charmSetupSound) charmSetupSound.addEventListener("click", function (e) { e.stopPropagation(); toggleSound(); });
